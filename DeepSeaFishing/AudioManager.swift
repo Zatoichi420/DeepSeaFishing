@@ -54,6 +54,11 @@ final class AudioManager {
     private var nextSteal = 0
     private var clips: [Clip: AVAudioPCMBuffer] = [:]
 
+    // Spuds' narration: one dedicated node, so no effect can steal his voice.
+    private let narratorNode = AVAudioPlayerNode()
+    private var narrationBuffers: [String: AVAudioPCMBuffer] = [:]
+    private var narrationGeneration = 0
+
     // Synthesized cues.
     private var clickBuffer: AVAudioPCMBuffer?
     private var coinBuffer: AVAudioPCMBuffer?
@@ -87,6 +92,8 @@ final class AudioManager {
             engine.connect(voice, to: engine.mainMixerNode, format: format)
             voices.append(voice)
         }
+        engine.attach(narratorNode)
+        engine.connect(narratorNode, to: engine.mainMixerNode, format: format)
 
         // Without this, a phone call/Siri/another app interrupting the session
         // stops the engine out from under us, but `isRunning` never notices -
@@ -318,6 +325,69 @@ final class AudioManager {
     }
 
     // MARK: - Playback
+
+    // MARK: - Spuds narration
+
+    /// Plays Spuds' clips back to back as one line, starting after `delay`
+    /// seconds (so VoiceOver can finish reading the screen title first).
+    /// Returns false, and plays nothing, if the audio isn't running or any
+    /// clip is missing - the caller then falls back to the screen reader.
+    @discardableResult
+    func playNarration(_ names: [String], after delay: TimeInterval = 0) -> Bool {
+        guard isRunning, !names.isEmpty else { return false }
+        var buffers: [AVAudioPCMBuffer] = []
+        for name in names {
+            guard let buffer = narrationBuffer(named: name) else { return false }
+            buffers.append(buffer)
+        }
+
+        let gap = AVAudioFrameCount(0.045 * format.sampleRate)
+        let total = buffers.reduce(AVAudioFrameCount(0)) { $0 + $1.frameLength + gap }
+        guard let line = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: total),
+              let destination = line.floatChannelData?[0]
+        else { return false }
+        var cursor = 0
+        for buffer in buffers {
+            guard let source = buffer.floatChannelData?[0] else { return false }
+            let count = Int(buffer.frameLength)
+            destination.advanced(by: cursor).update(from: source, count: count)
+            cursor += count
+            destination.advanced(by: cursor).update(repeating: 0, count: Int(gap))
+            cursor += Int(gap)
+        }
+        line.frameLength = AVAudioFrameCount(cursor)
+
+        narrationGeneration += 1
+        let generation = narrationGeneration
+        narratorNode.stop()
+        let start = { [weak self] in
+            guard let self, self.isRunning, self.narrationGeneration == generation else { return }
+            self.narratorNode.volume = 1
+            self.narratorNode.scheduleBuffer(line, at: nil, options: [], completionHandler: nil)
+            self.narratorNode.play()
+        }
+        if delay > 0 {
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: start)
+        } else {
+            start()
+        }
+        return true
+    }
+
+    func stopNarration() {
+        narrationGeneration += 1
+        narratorNode.stop()
+    }
+
+    private func narrationBuffer(named name: String) -> AVAudioPCMBuffer? {
+        if let cached = narrationBuffers[name] { return cached }
+        guard let buffer = Self.loadBuffer(named: "spuds_\(name)", ext: "m4a"),
+              buffer.format.sampleRate == format.sampleRate,
+              buffer.format.channelCount == format.channelCount
+        else { return nil }
+        narrationBuffers[name] = buffer
+        return buffer
+    }
 
     private func playClip(_ clip: Clip, volume: Float) {
         playBuffer(clips[clip], volume: volume)

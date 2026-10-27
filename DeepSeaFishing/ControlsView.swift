@@ -19,6 +19,7 @@ struct ControlsView: View {
                 touchSection
                 phoneControllerSection
                 controllerSection
+                narratorSection
 
                 Button("Back to Main Menu") { viewModel.goHome() }
                     .buttonStyle(.borderedProminent)
@@ -27,6 +28,19 @@ struct ControlsView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .onAppear { isTitleFocused = true }
+    }
+
+    private var narratorSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Narrator")
+                .font(.title2)
+                .bold()
+                .accessibilityAddTraits(.isHeader)
+            Toggle("Spuds Oxley narrates your catches", isOn: Bindable(viewModel).spudsNarrates)
+                .frame(minHeight: 44)
+            Text("When on, Spuds tells you the fish, its weight and what it pays after each catch, in his own voice. When off, your screen reader reads it instead.")
+                .font(.callout)
+        }
     }
 
     private var touchSection: some View {

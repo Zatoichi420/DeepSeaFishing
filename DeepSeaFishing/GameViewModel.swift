@@ -47,6 +47,10 @@ final class GameViewModel {
     var hasCompletedOnboarding: Bool
     var selectedKit: EquipmentKit = .tunaTrolling
     var useLiveBait = false
+    /// Whether Spuds Oxley speaks each catch instead of the screen reader.
+    var spudsNarrates = SpudsNarrator.isEnabled {
+        didSet { SpudsNarrator.isEnabled = spudsNarrates }
+    }
     var runBestCatch: Fish?
 
     /// The career, once one has been started or loaded.
@@ -400,6 +404,7 @@ final class GameViewModel {
     }
 
     func acknowledgeResult() {
+        audio.stopNarration()
         currentFish = nil
         fight = nil
         if mode == .career {
@@ -506,12 +511,33 @@ final class GameViewModel {
         }
 
         let details = mode == .career ? " " + lastCatchReport.lines.joined(separator: " ") : ""
+        // Spuds speaks the result when he can; the screen reader reads it only
+        // if he is switched off or a clip is missing. The title still gets
+        // VoiceOver focus first, so the narration starts a beat later.
+        var spudsSpoke = false
+        if SpudsNarrator.isEnabled {
+            let clips: [String]
+            if landed {
+                let value = mode == .career ? career?.value(of: fish) : nil
+                clips = SpudsNarrator.landedClips(
+                    fish: fish, value: value, newRecord: !recordNote.isEmpty,
+                    opener: Int.random(in: 0..<SpudsNarrator.openers.count)
+                )
+            } else {
+                clips = SpudsNarrator.snappedClips(fish: fish)
+            }
+            spudsSpoke = audio.playNarration(clips, after: 1.1)
+        }
         if landed {
-            announce("Landed! A \(fish.weightDescription) \(fish.legendName ?? fish.species.displayName).\(recordNote)\(details)")
+            if !spudsSpoke {
+                announce("Landed! A \(fish.weightDescription) \(fish.legendName ?? fish.species.displayName).\(recordNote)\(details)")
+            }
             buzz { $0.playLanded() }
             audio.playLanded()
         } else {
-            announce("The line snapped. \(fish.legendName ?? "The \(fish.species.displayName)") got away.\(details)")
+            if !spudsSpoke {
+                announce("The line snapped. \(fish.legendName ?? "The \(fish.species.displayName)") got away.\(details)")
+            }
             buzz { $0.playSnap() }
             audio.playSnap()
         }

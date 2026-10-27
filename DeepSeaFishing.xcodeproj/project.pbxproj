@@ -8,113 +8,222 @@
 
 /* Begin PBXBuildFile section */
 		00962F0F513360881E62F118 /* SelectionViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4803096F259D6E037287426C /* SelectionViews.swift */; };
+		03F875B8266DC9251233CEE5 /* spuds_n_forty.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 61F277B5FC8905E57BA8AEE9 /* spuds_n_forty.m4a */; };
 		042D4F0356EFE2186337604C /* GameViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88542167A15AD68A28F647D6 /* GameViewModel.swift */; };
 		04D544B5FEED9AEBD1726C80 /* fish_landed.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = BFFBC3EBCEE38E7E0D930FFB /* fish_landed.mp4 */; };
+		051376D0267A60B4703CBAA3 /* spuds_n_two.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F817DBAAB40E8B306738598C /* spuds_n_two.m4a */; };
+		08198AF7EEF97F3A46EA6A6B /* spuds_lg_scarback.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B6572E537A2F65CF1AFBEB26 /* spuds_lg_scarback.m4a */; };
+		0826B1D6450DD9482EB69463 /* spuds_n_hundred.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F8D5913EC4C5C5D80D7E8BA1 /* spuds_n_hundred.m4a */; };
 		08AFF5B1816B5D9A34E1CDF6 /* MotionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD2D20AA02BC231BA5466CBB /* MotionManager.swift */; };
+		0A7F56F0B6F78B6130E11A58 /* spuds_open_hoowee.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A8A5956638CD99A5F2256D84 /* spuds_open_hoowee.m4a */; };
+		0AB340BFA5B7D7384D295EBE /* spuds_n_six.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F5EB9336E50128EAE94A57AB /* spuds_n_six.m4a */; };
+		0F21A3F0D6DAA60D35D0EECB /* spuds_n_eighty.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 36E3F585C8D0673290F6C4DC /* spuds_n_eighty.m4a */; };
+		0FA79FC64ECC2CB345820D48 /* spuds_ph_dock.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3BC815B74FC246C583CC99DA /* spuds_ph_dock.m4a */; };
 		116396DD66A12EC071AF40C2 /* EquipmentModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E2AE0B9EE36DA51921D8A4F /* EquipmentModels.swift */; };
+		12823A4A6111F97268A81AA8 /* spuds_n_seventy.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7A27FDF61F88F8D16856FECC /* spuds_n_seventy.m4a */; };
 		12AB118382246C0F470F5988 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 47ADBED783F3996A8F8BCADA /* Preview Assets.xcassets */; };
 		132B4BA50B0D9AB0D5C6BB5F /* legend_fin.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 619329D35B02AF4B62F2728E /* legend_fin.mp4 */; };
+		17074C9BD1579417F9506114 /* spuds_n_thirty.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6DF452EDFAA217E6BFFB3CF2 /* spuds_n_thirty.m4a */; };
 		1828BA5D78E7F4838A48A38B /* fish_landed.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = BFFBC3EBCEE38E7E0D930FFB /* fish_landed.mp4 */; };
 		1ACA1CAC9C37B468F8CDE29C /* tuna_school.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 134BD7B6FCF164C735EC2CD2 /* tuna_school.mp4 */; };
 		1C49CF8A2628E0D632C19C09 /* PadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFDD532AB5438E179856D84D /* PadView.swift */; };
 		1F2F89A34F10C1B82DF07D79 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0CF1DB6943235ECD7717B465 /* Assets.xcassets */; };
 		1FC74631F997FE1277FB81D4 /* ResultViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E18F961945ABFA3A257FC0AD /* ResultViews.swift */; };
+		1FD5CA58491065582F9F1DBB /* spuds_record.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B36A3A600FEF8DD58FC8F8BB /* spuds_record.m4a */; };
+		217887D3A9F4E89C5A301D8C /* spuds_n_three.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C3299E62E599CE6455697587 /* spuds_n_three.m4a */; };
 		2222ABD7BFC38C21E3D2A636 /* fish_gaff.m4a in Resources */ = {isa = PBXBuildFile; fileRef = DAE307A1830207E68A9250BE /* fish_gaff.m4a */; };
+		22FB574823A3764D0034D1A8 /* spuds_n_twenty.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6DBA34D1DFF2F859B0A369A2 /* spuds_n_twenty.m4a */; };
 		23546A2D1FA7D846C5485FDA /* fish_clicker.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7F0143F9D23475F527F4F3B8 /* fish_clicker.m4a */; };
+		23B178B3EAEA7DE934043D70 /* SpudsNarrator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B7BDBAF5CEC82604C047B69 /* SpudsNarrator.swift */; };
 		23DCA316255851577E52413F /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26008E65A2704C216128EE1F /* OnboardingView.swift */; };
 		26CE50CC362495AF882F9F7A /* legend_fin.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 619329D35B02AF4B62F2728E /* legend_fin.mp4 */; };
+		2712574AF7A94F3E6512CBD4 /* spuds_sp_tuna.m4a in Resources */ = {isa = PBXBuildFile; fileRef = AE5A0E3E4708E8B4A63F94BA /* spuds_sp_tuna.m4a */; };
 		287871314CBE9F7496847744 /* fish_gulls.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6E55B06C4242674B9629674A /* fish_gulls.m4a */; };
 		28E4AF9478F247BADF1BA54B /* home_sunrise.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = D7BB7CA5478FA023B98E6B53 /* home_sunrise.mp4 */; };
 		297D8A59F6F9268C33D9D08E /* CareerViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 240D14F500384CB874310746 /* CareerViews.swift */; };
+		29DB41B01E3997D9589A3FFE /* spuds_sp_sailfish.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7C576E89DC21431C27CDBC0A /* spuds_sp_sailfish.m4a */; };
+		2A78FA5FB9F945E43F4852C2 /* spuds_open_keeper.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C81C24B1928BEB966A473EEC /* spuds_open_keeper.m4a */; };
+		2A9D0EC3E828D7FE1EB59D53 /* spuds_n_seventeen.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 4AE19C512DD246BB9EB7EB54 /* spuds_n_seventeen.m4a */; };
+		2B1B1CFD605815C56ED76AB3 /* spuds_sp_swordfish.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8979665EF7212E9A37705834 /* spuds_sp_swordfish.m4a */; };
 		2E09C135C4BA948CA55A3020 /* line_run.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 03B0E883F62008AFBE1CD596 /* line_run.mp4 */; };
+		2F8E3DCB15ADD63B39B1D4E8 /* spuds_ph_fetch.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E32A2524996064828D197323 /* spuds_ph_fetch.m4a */; };
 		3054D4CEF3137BFDDCA9E193 /* AudioAssetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8983540B6580F15F4D7FC8BD /* AudioAssetTests.swift */; };
+		32C463F9CADE959269E3AAB3 /* spuds_n_eighteen.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 73E8B86D1B339B89CEAEA514 /* spuds_n_eighteen.m4a */; };
 		3562B35EEA56658126BF4F20 /* Simulation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48A47C79615D317A5D47D5DE /* Simulation.swift */; };
 		35BDEA9B1644581652B945CF /* HapticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CFBB5A90A181A6F1F238EC6 /* HapticsManager.swift */; };
 		3610AAC5AAF42F04423D4060 /* FightEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0345F71EBF759999A583AB6 /* FightEngine.swift */; };
+		3664669144FB43D8A2E752DD /* spuds_ph_dollars.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A5B3A57FF70D5A1AE0BFC071 /* spuds_ph_dollars.m4a */; };
+		38A601A2F4E876DA44FA7371 /* spuds_n_fifteen.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A74C5F17067BE09B6157B59F /* spuds_n_fifteen.m4a */; };
 		396230E6A9A04728FAD5FB4D /* rod_wake.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = F6786E1B890E2851E91FED5B /* rod_wake.mp4 */; };
 		3A47E988AF4AFEF85528D965 /* fish_tailwalk.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6C762A0DF08EBAF64C764F86 /* fish_tailwalk.m4a */; };
+		3D90EC3A87B5F0AD352417D0 /* spuds_n_eleven.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 425079C74D6F3D17878E4460 /* spuds_n_eleven.m4a */; };
+		3DC55075B527D8E0717D1EFF /* spuds_n_ten.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 484770744CBBE396D1D79300 /* spuds_n_ten.m4a */; };
 		3E2A1F37176724B1EE0A48FB /* ResultViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E18F961945ABFA3A257FC0AD /* ResultViews.swift */; };
 		3EAE59E919F80BAE977DA5DB /* ControlScheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE8089E0ED27389711693D86 /* ControlScheme.swift */; };
 		3F503C46970E1F009F8F6416 /* FightView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4A70F7E68FAD9E2074A6D20 /* FightView.swift */; };
 		3F9C089A8A98AFDEDA6BB0F6 /* fish_creak.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B80BA13DB3D02CFE54BECF94 /* fish_creak.m4a */; };
+		4242FD2C76B593DC2FC869DB /* spuds_n_fourteen.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 86669A497CEB50EAFD23121E /* spuds_n_fourteen.m4a */; };
+		43B24CF54532274782E05359 /* spuds_lg_grayGhost.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D8A65D90FE18C516A3874FB3 /* spuds_lg_grayGhost.m4a */; };
+		43C532CE1E8106A8C730D7A3 /* spuds_n_one.m4a in Resources */ = {isa = PBXBuildFile; fileRef = EBF2218F0F98FF76C8CF4721 /* spuds_n_one.m4a */; };
+		43D05E09445B08998584D61D /* spuds_sp_sailfish.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7C576E89DC21431C27CDBC0A /* spuds_sp_sailfish.m4a */; };
+		43EE2FBE42514AF2CE678E55 /* spuds_ph_snap.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1D0800D00D3DF01DF4B7E410 /* spuds_ph_snap.m4a */; };
+		471020E7459492D5197D1255 /* spuds_n_sixty.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 11ED9E79C5719F2D9B0294D8 /* spuds_n_sixty.m4a */; };
+		480FA7B76101B30E3942120D /* spuds_n_thousand.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7DE18DE4CA0CA611BF3F05A /* spuds_n_thousand.m4a */; };
 		4C8F486BC330B0CF52553662 /* rod_wake.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = F6786E1B890E2851E91FED5B /* rod_wake.mp4 */; };
 		4D950BC96C6388333615F06A /* FightEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0345F71EBF759999A583AB6 /* FightEngine.swift */; };
+		4E10B0577AF11BA69C869763 /* spuds_sp_marlin.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 16DAE15EBB90B49DB048600F /* spuds_sp_marlin.m4a */; };
+		5047A6A4D7E703B3797FE601 /* spuds_open_illbe.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 0263B398A50C9455EC2F8CA6 /* spuds_open_illbe.m4a */; };
 		50F8D248EB4D1FEBAD500DAD /* dock.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 18FAEA970817AA0F6AA48D72 /* dock.mp4 */; };
 		54112DEEEB52D4A4D248ACFE /* home_sunrise.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = D7BB7CA5478FA023B98E6B53 /* home_sunrise.mp4 */; };
+		54D40672ABB977070C3C250E /* spuds_n_nineteen.m4a in Resources */ = {isa = PBXBuildFile; fileRef = DE65AF98F6EE6BC058EF613A /* spuds_n_nineteen.m4a */; };
+		55F8A171BFF8B16D59CE66F5 /* spuds_sp_tuna.m4a in Resources */ = {isa = PBXBuildFile; fileRef = AE5A0E3E4708E8B4A63F94BA /* spuds_sp_tuna.m4a */; };
 		580883C602E66816AE711B7C /* AudioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE8ACA83100B77B6DFAA4829 /* AudioManager.swift */; };
+		5820896DD734BD4F2BCDC490 /* spuds_ph_bounty.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3D640B4066871ABED7FE2711 /* spuds_ph_bounty.m4a */; };
 		584C12167B0F12D65DDFD1C1 /* fish_waves_a.wav in Resources */ = {isa = PBXBuildFile; fileRef = F1B0E11342A9AD84FFC9B101 /* fish_waves_a.wav */; };
 		595ECA8DD2E05590A1CD73F8 /* LoopingVideoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D17F7EC4BF7918FF4CA03A4 /* LoopingVideoView.swift */; };
 		59884CA50E557D361F4AE514 /* CareerViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 240D14F500384CB874310746 /* CareerViews.swift */; };
 		5AE7024274771DC060330EC3 /* GameViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88542167A15AD68A28F647D6 /* GameViewModel.swift */; };
+		5B12858BE0CA76E3BF37154A /* spuds_n_nine.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1ACF8332DE404507C26A6746 /* spuds_n_nine.m4a */; };
+		5B7DBF22DD73259136F29E38 /* spuds_sp_yellowfin.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 0F301C0521C4803CA63D65A8 /* spuds_sp_yellowfin.m4a */; };
 		5BDD8CF2C76DBE8C3D5625D5 /* DeepSeaFishingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5559947F52510E3B9EB1692C /* DeepSeaFishingApp.swift */; };
 		5CC8F65C8CADCD7B29388F14 /* fish_waves_a.wav in Resources */ = {isa = PBXBuildFile; fileRef = F1B0E11342A9AD84FFC9B101 /* fish_waves_a.wav */; };
+		5D11F57391995F5C5EE802A1 /* spuds_n_twenty.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6DBA34D1DFF2F859B0A369A2 /* spuds_n_twenty.m4a */; };
+		5D4715D238BA8628E78EEBD0 /* spuds_n_eight.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 37118E13698FAD9ADE02D901 /* spuds_n_eight.m4a */; };
+		5FC6293E6D35A9DC6D8F1D32 /* SpudsNarrator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B7BDBAF5CEC82604C047B69 /* SpudsNarrator.swift */; };
+		6183C4A4EBB002B596908931 /* spuds_n_fifty.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 44483B4A0BF58C4B05FF48A2 /* spuds_n_fifty.m4a */; };
+		61946EBA648172A0B738D608 /* spuds_n_thirty.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6DF452EDFAA217E6BFFB3CF2 /* spuds_n_thirty.m4a */; };
+		625CA2D7A83F9DBB95CF2B56 /* spuds_n_eight.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 37118E13698FAD9ADE02D901 /* spuds_n_eight.m4a */; };
+		63113C7BD060763978539B16 /* spuds_ph_bounty.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3D640B4066871ABED7FE2711 /* spuds_ph_bounty.m4a */; };
+		655AD61BCB23AC9BBC18CC4D /* spuds_ph_release.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 452B96E4D586DD7E29C5D22F /* spuds_ph_release.m4a */; };
+		65C2A506C7D099429458DC75 /* spuds_ph_snap.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1D0800D00D3DF01DF4B7E410 /* spuds_ph_snap.m4a */; };
+		6709D7D8871E0E4F2CA2CB6A /* spuds_record.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B36A3A600FEF8DD58FC8F8BB /* spuds_record.m4a */; };
+		67D4E310DF4D640D9D95AA5F /* SpudsNarratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EB064D85987287F10D344C4 /* SpudsNarratorTests.swift */; };
+		68299FFC35918DBA011A4FE5 /* spuds_n_sixteen.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 12BC598F8C5BD233321D80F9 /* spuds_n_sixteen.m4a */; };
 		688D60C2A18C1FBBCA6DDA4E /* AudioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE8ACA83100B77B6DFAA4829 /* AudioManager.swift */; };
+		689B0E3FEBAFD38C4029E828 /* spuds_n_seven.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3E1E921FEE171A6347B5E0C1 /* spuds_n_seven.m4a */; };
+		6925F3EDA730C7F56F56CE7E /* spuds_sp_mahiMahi.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 537150C35A5787FB2952509B /* spuds_sp_mahiMahi.m4a */; };
+		6A6D0616B6663384C973B37C /* spuds_ph_dock.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3BC815B74FC246C583CC99DA /* spuds_ph_dock.m4a */; };
+		6A8DE58E3D13995E5A230AC6 /* spuds_n_seven.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3E1E921FEE171A6347B5E0C1 /* spuds_n_seven.m4a */; };
 		6C94D6CEDCDB7F60A9803226 /* ControllerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AA8498C10546324E1D0169E /* ControllerManager.swift */; };
+		6E6C1A9E1EEC1CD88C70B2AD /* spuds_lg_scarback.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B6572E537A2F65CF1AFBEB26 /* spuds_lg_scarback.m4a */; };
+		705096663DDBC98FDB9F1DE8 /* spuds_n_hundred.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F8D5913EC4C5C5D80D7E8BA1 /* spuds_n_hundred.m4a */; };
+		727CA79695D42477F8BF0CDD /* spuds_n_ninety.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D5B3248B5A734C2BC7F94F57 /* spuds_n_ninety.m4a */; };
+		72E941E7E654C5E8501B16CA /* spuds_n_eighteen.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 73E8B86D1B339B89CEAEA514 /* spuds_n_eighteen.m4a */; };
 		742160E51231E955DE2818AE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0CF1DB6943235ECD7717B465 /* Assets.xcassets */; };
+		74C23632A2370944EF8124F1 /* spuds_ph_legendsnap.m4a in Resources */ = {isa = PBXBuildFile; fileRef = DD049ED7CA50F64111BFFE5D /* spuds_ph_legendsnap.m4a */; };
+		755A9109C01CDD4B7405A12A /* spuds_n_thirteen.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 74C21213D1406C476ECE1CC4 /* spuds_n_thirteen.m4a */; };
+		76DE4C5B0E887A45F8075420 /* spuds_n_forty.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 61F277B5FC8905E57BA8AEE9 /* spuds_n_forty.m4a */; };
 		7819D93C4DE45D77028423A4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 07529122BDE434164CF6FA86 /* Assets.xcassets */; };
 		7847807FDA118ED3DB189D4B /* ControlScheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE8089E0ED27389711693D86 /* ControlScheme.swift */; };
 		7914300116AF8E35B7BED661 /* CareerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCF488FD3F9B15807228B19 /* CareerTests.swift */; };
+		794322507422E6E4EBEA15AC /* spuds_n_seventeen.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 4AE19C512DD246BB9EB7EB54 /* spuds_n_seventeen.m4a */; };
 		79EC179DB11FA24E2B229FFB /* HapticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CFBB5A90A181A6F1F238EC6 /* HapticsManager.swift */; };
+		7AB21DF7BF6EF7666A9F9EB6 /* spuds_sp_swordfish.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8979665EF7212E9A37705834 /* spuds_sp_swordfish.m4a */; };
 		7BE68B2BFA086D9C3AFD4D2C /* fish_splash.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 27AE747102560A9DCB6E1408 /* fish_splash.mp4 */; };
+		7D206EFDAA75C11C63973201 /* spuds_n_one.m4a in Resources */ = {isa = PBXBuildFile; fileRef = EBF2218F0F98FF76C8CF4721 /* spuds_n_one.m4a */; };
 		7DF1D9FE112B335276CBCBA6 /* tuna_school.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 134BD7B6FCF164C735EC2CD2 /* tuna_school.mp4 */; };
+		7E2428547D5535C254AB2726 /* spuds_ph_hook.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 78100E23BA9F130C5CC43873 /* spuds_ph_hook.m4a */; };
 		7E5D4919FC142643E514544C /* ControlsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73D3649D79046B6C139287C2 /* ControlsView.swift */; };
 		7FCD178639660EC74B0CFF1D /* Weather.swift in Sources */ = {isa = PBXBuildFile; fileRef = C64B4BD065ACD5C964A8C127 /* Weather.swift */; };
 		81BD268308626F3FB2E353FC /* fish_slap.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 307119121AC9644F9F74E758 /* fish_slap.m4a */; };
+		828CB79C37C235C182ED2994 /* spuds_n_ten.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 484770744CBBE396D1D79300 /* spuds_n_ten.m4a */; };
 		855CD97AE8D9634EC7409E2B /* GameCenterManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87F495B950570148A258A7D8 /* GameCenterManager.swift */; };
+		85837EB20B3B37B85E1487C9 /* spuds_n_eleven.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 425079C74D6F3D17878E4460 /* spuds_n_eleven.m4a */; };
 		86D173DF787DC7228565571E /* fish_creak.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B80BA13DB3D02CFE54BECF94 /* fish_creak.m4a */; };
 		86F40337E11BEDE8F95381EA /* fish_rigging.wav in Resources */ = {isa = PBXBuildFile; fileRef = 8F06CE8CF8EF938B2D74B1C5 /* fish_rigging.wav */; };
+		8A078FE202B6A093165EBDFB /* spuds_sp_mahiMahi.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 537150C35A5787FB2952509B /* spuds_sp_mahiMahi.m4a */; };
 		8AB119EB44ABD41E33BE400A /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26008E65A2704C216128EE1F /* OnboardingView.swift */; };
+		8DBF26C1D763E0E4C1E0C894 /* spuds_ph_pounds.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 127066A3D751D4106A80A9CF /* spuds_ph_pounds.m4a */; };
 		8E2E142B53287B6AAFFF3364 /* fish_snap.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6198872554EF09C2AE90792B /* fish_snap.m4a */; };
+		8EE374F04E2448FC14C2737E /* spuds_n_fifty.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 44483B4A0BF58C4B05FF48A2 /* spuds_n_fifty.m4a */; };
+		8F18C98E852B5E4540EBB64A /* spuds_ph_pounds.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 127066A3D751D4106A80A9CF /* spuds_ph_pounds.m4a */; };
 		9140852FD6F23897E754ACA1 /* ControllerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AA8498C10546324E1D0169E /* ControllerManager.swift */; };
+		9364241DB791F5B54AF26BEF /* spuds_lg_ironjaw.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FF9D6FFD9C177DBB4104A0BB /* spuds_lg_ironjaw.m4a */; };
+		93CA573AF6811EDBB290647B /* spuds_sp_mako.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C14C36F5E575A7113A7F902A /* spuds_sp_mako.m4a */; };
 		96E217CFDE24AE788D990B20 /* fish_gulls.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6E55B06C4242674B9629674A /* fish_gulls.m4a */; };
+		9721347D812E29A160150169 /* spuds_n_four.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 67C5CC4B685ED755BE160D47 /* spuds_n_four.m4a */; };
+		98B115BEFA1DBC21B3921575 /* spuds_n_thousand.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7DE18DE4CA0CA611BF3F05A /* spuds_n_thousand.m4a */; };
+		9F81EF78E382355D50B71CD4 /* spuds_sp_wahoo.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B8766D2329D117E93605234C /* spuds_sp_wahoo.m4a */; };
 		9FD449CAB29EFCFD9B63A8ED /* Career.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37B14606CE77139EA82A56F3 /* Career.swift */; };
+		A00D746CBA2742DDF9023C26 /* spuds_n_eighty.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 36E3F585C8D0673290F6C4DC /* spuds_n_eighty.m4a */; };
 		A0C1920C8B4DB990357CC593 /* fish_clicker.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7F0143F9D23475F527F4F3B8 /* fish_clicker.m4a */; };
 		A13007138692A67C94A0DB43 /* ControlSchemeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36DFC53C6D7DCD53AB5FF2D1 /* ControlSchemeTests.swift */; };
+		A1CCBE83C5680BA81E8177FA /* spuds_n_fourteen.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 86669A497CEB50EAFD23121E /* spuds_n_fourteen.m4a */; };
+		A23BBF732771B8EF8F90773B /* spuds_n_nine.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1ACF8332DE404507C26A6746 /* spuds_n_nine.m4a */; };
 		A477E288F2CDFF8908E3421B /* fish_drag.wav in Resources */ = {isa = PBXBuildFile; fileRef = 73D897DD1683824BEB3DD90E /* fish_drag.wav */; };
+		A5203CA32EC5B615D133C564 /* spuds_n_five.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E7FD31FC505C0DF49D4449C2 /* spuds_n_five.m4a */; };
+		A5F39629DF30F91E21F324C1 /* spuds_n_twelve.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C792ABB583737F71355EB634 /* spuds_n_twelve.m4a */; };
 		A6619B8DC7CE3AA4F5806550 /* EquipmentModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E2AE0B9EE36DA51921D8A4F /* EquipmentModels.swift */; };
 		A6E789C4F3B34EE009938EC3 /* dock.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 18FAEA970817AA0F6AA48D72 /* dock.mp4 */; };
 		AA541DF657C749281C62464F /* GameModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A94BD649023411565A17D774 /* GameModels.swift */; };
 		AE7CEB93CBFA1B8D9F0108D2 /* line_run.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 03B0E883F62008AFBE1CD596 /* line_run.mp4 */; };
 		AE803F995B7864285960717C /* Weather.swift in Sources */ = {isa = PBXBuildFile; fileRef = C64B4BD065ACD5C964A8C127 /* Weather.swift */; };
 		AEA980CC331F11983DD676AD /* fish_cast.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8F61CE9AB7093FF93FE7C6E4 /* fish_cast.m4a */; };
+		B0121337D82EF682027694D2 /* spuds_n_seventy.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7A27FDF61F88F8D16856FECC /* spuds_n_seventy.m4a */; };
 		B11A05D9CEA3DFC9C6718B99 /* fish_snap.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6198872554EF09C2AE90792B /* fish_snap.m4a */; };
 		B2E6938C9AEA087760A4FAD4 /* ControlsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73D3649D79046B6C139287C2 /* ControlsView.swift */; };
+		BAAAA544F4AB01E7EA00445F /* spuds_n_six.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F5EB9336E50128EAE94A57AB /* spuds_n_six.m4a */; };
 		BB30C23A795DFD01F582BEAE /* Career.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37B14606CE77139EA82A56F3 /* Career.swift */; };
 		BB674C2EE0DC45F175EC3FEB /* GameCenterRulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26FEBDA90C45618BDD124651 /* GameCenterRulesTests.swift */; };
 		BCC276EA34D100485ADECB36 /* MotionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD2D20AA02BC231BA5466CBB /* MotionManager.swift */; };
+		BD1046B43E4CC6810F8503CF /* spuds_lg_grayGhost.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D8A65D90FE18C516A3874FB3 /* spuds_lg_grayGhost.m4a */; };
+		BD20FC794758D74CA8A3D148 /* spuds_n_four.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 67C5CC4B685ED755BE160D47 /* spuds_n_four.m4a */; };
 		BD9BE4E86CF53B921780E081 /* SeededGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E679D6FD57403A3A76776061 /* SeededGenerator.swift */; };
 		BE5F91538CF1F5162DCB210E /* GameModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A94BD649023411565A17D774 /* GameModels.swift */; };
 		C034D082A4C452A2772F2CE4 /* FightView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4A70F7E68FAD9E2074A6D20 /* FightView.swift */; };
+		C0C3C693A6A56A146CF3EBC8 /* spuds_n_twelve.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C792ABB583737F71355EB634 /* spuds_n_twelve.m4a */; };
 		C22D0D5FD9B66C4FD7F2ED59 /* line_snapped.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = F025694330C13502CEBE31AB /* line_snapped.mp4 */; };
+		C3ED5817AC33A21F4D256D32 /* spuds_open_hoowee.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A8A5956638CD99A5F2256D84 /* spuds_open_hoowee.m4a */; };
+		C8E460FD5413FE196B7607EF /* spuds_sp_mako.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C14C36F5E575A7113A7F902A /* spuds_sp_mako.m4a */; };
+		CD8C9A42C9FA3D01771C781B /* spuds_n_ninety.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D5B3248B5A734C2BC7F94F57 /* spuds_n_ninety.m4a */; };
 		CEEC4909A6A53B6DB8270249 /* fish_waves_b.wav in Resources */ = {isa = PBXBuildFile; fileRef = 2076A150D01F0D58A72F02A7 /* fish_waves_b.wav */; };
 		CF0452F31F5AD70B4F623F7C /* SelectionViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4803096F259D6E037287426C /* SelectionViews.swift */; };
 		CF1871C7A9F5373B4F826B71 /* fish_engine.wav in Resources */ = {isa = PBXBuildFile; fileRef = 3101A49C1CD49C0BDB3A499C /* fish_engine.wav */; };
 		CFF3E8050AB74B895884F32B /* WeatherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00DF9A14BC028A7FF8E5D686 /* WeatherTests.swift */; };
+		D04984981255353B4476D85F /* spuds_ph_dollars.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A5B3A57FF70D5A1AE0BFC071 /* spuds_ph_dollars.m4a */; };
 		D2BF3040135C9D7078FC928A /* fish_splash.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 27AE747102560A9DCB6E1408 /* fish_splash.mp4 */; };
 		D3302508F0CE5C0D01EDF80B /* billfish_jump.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 777C559AC0A24EF073553A32 /* billfish_jump.mp4 */; };
 		D347089CA90B013F94F7B5D5 /* LoopingVideoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D17F7EC4BF7918FF4CA03A4 /* LoopingVideoView.swift */; };
+		D4B65DBBD4A8988F47D64752 /* spuds_n_nineteen.m4a in Resources */ = {isa = PBXBuildFile; fileRef = DE65AF98F6EE6BC058EF613A /* spuds_n_nineteen.m4a */; };
+		D5A73C60696429A1A1CB5C7B /* spuds_n_fifteen.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A74C5F17067BE09B6157B59F /* spuds_n_fifteen.m4a */; };
+		D9A6E3F5DA67929887A3C473 /* spuds_open_illbe.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 0263B398A50C9455EC2F8CA6 /* spuds_open_illbe.m4a */; };
 		DA77F64B626B2CA4A429E9CE /* fish_engine.wav in Resources */ = {isa = PBXBuildFile; fileRef = 3101A49C1CD49C0BDB3A499C /* fish_engine.wav */; };
 		DA88168D17EE8A410F617456 /* DeepSeaFishingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5559947F52510E3B9EB1692C /* DeepSeaFishingApp.swift */; };
 		DA985B250E5A156E946D19C2 /* GameCenterManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87F495B950570148A258A7D8 /* GameCenterManager.swift */; };
+		DF37CEE1B1EC4082CB870722 /* spuds_n_sixteen.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 12BC598F8C5BD233321D80F9 /* spuds_n_sixteen.m4a */; };
 		DFA54B8C747FFEF46FCED95C /* fish_slap.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 307119121AC9644F9F74E758 /* fish_slap.m4a */; };
+		DFE6F5176811F53C1B1A488E /* spuds_ph_hook.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 78100E23BA9F130C5CC43873 /* spuds_ph_hook.m4a */; };
 		DFF5E240518ED72A048C3F4E /* PadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFDD532AB5438E179856D84D /* PadView.swift */; };
 		E14DF776B4AFE97A70FABB85 /* fish_gaff.m4a in Resources */ = {isa = PBXBuildFile; fileRef = DAE307A1830207E68A9250BE /* fish_gaff.m4a */; };
+		E2B01BFEE1A67052D0B72530 /* spuds_ph_fetch.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E32A2524996064828D197323 /* spuds_ph_fetch.m4a */; };
 		E2B5FD9B8B18D55ED65F21E0 /* fish_cast.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8F61CE9AB7093FF93FE7C6E4 /* fish_cast.m4a */; };
 		E3A066A48793D556A97A29C2 /* fish_thrash.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 36D223ED66852C17984514DD /* fish_thrash.m4a */; };
 		E46C9E9B420A7A8BC700AF28 /* fish_jump.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 46092412C21F7D188BD3D3E9 /* fish_jump.m4a */; };
+		E4B33B51CF3224127CB3D081 /* spuds_sp_yellowfin.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 0F301C0521C4803CA63D65A8 /* spuds_sp_yellowfin.m4a */; };
+		E59292AB06D6134B781025D3 /* spuds_n_three.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C3299E62E599CE6455697587 /* spuds_n_three.m4a */; };
 		E5E3876667F1D7363F24BB44 /* line_snapped.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = F025694330C13502CEBE31AB /* line_snapped.mp4 */; };
+		E77792636E4D3E4BC706E78B /* spuds_sp_wahoo.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B8766D2329D117E93605234C /* spuds_sp_wahoo.m4a */; };
 		E78BA8635A1AADCC17369D26 /* fish_jump.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 46092412C21F7D188BD3D3E9 /* fish_jump.m4a */; };
 		E9F8888FD1580FFE81B128E0 /* RemoteLinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FFFF6A5883E3923F076A237 /* RemoteLinkTests.swift */; };
 		ECBA4C45A9634DB35697B72C /* fish_waves_b.wav in Resources */ = {isa = PBXBuildFile; fileRef = 2076A150D01F0D58A72F02A7 /* fish_waves_b.wav */; };
 		ED184F4EFD8F8380D23E6AEF /* fish_tailwalk.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6C762A0DF08EBAF64C764F86 /* fish_tailwalk.m4a */; };
 		EE4308DBBE51F0A13F435A77 /* RemoteLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC741420AD65FAEBAE77DDE5 /* RemoteLink.swift */; };
+		EF9B64F720FE905436CAEA53 /* spuds_n_two.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F817DBAAB40E8B306738598C /* spuds_n_two.m4a */; };
+		F09793877AA9B2A6E105EA3C /* spuds_n_five.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E7FD31FC505C0DF49D4449C2 /* spuds_n_five.m4a */; };
+		F1D55F04722E0060CED594C3 /* spuds_ph_legendsnap.m4a in Resources */ = {isa = PBXBuildFile; fileRef = DD049ED7CA50F64111BFFE5D /* spuds_ph_legendsnap.m4a */; };
 		F2A6557FF578F0D306F58ED1 /* RemoteLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC741420AD65FAEBAE77DDE5 /* RemoteLink.swift */; };
 		F2A8E9801D2DEC83B4EBD61A /* fish_rigging.wav in Resources */ = {isa = PBXBuildFile; fileRef = 8F06CE8CF8EF938B2D74B1C5 /* fish_rigging.wav */; };
+		F304C0237680DC43B39AD568 /* spuds_ph_release.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 452B96E4D586DD7E29C5D22F /* spuds_ph_release.m4a */; };
 		F496A7D70DC40311F1279C27 /* fish_drag.wav in Resources */ = {isa = PBXBuildFile; fileRef = 73D897DD1683824BEB3DD90E /* fish_drag.wav */; };
+		F49FFE7597865DD9A26171EA /* spuds_sp_marlin.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 16DAE15EBB90B49DB048600F /* spuds_sp_marlin.m4a */; };
 		F67A3D513D0AD82DD8EE829B /* billfish_jump.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 777C559AC0A24EF073553A32 /* billfish_jump.mp4 */; };
+		F93B3BC12F2DD2D249EFA15B /* spuds_n_thirteen.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 74C21213D1406C476ECE1CC4 /* spuds_n_thirteen.m4a */; };
 		F9A253A68E1B685EAA34C44F /* fish_thrash.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 36D223ED66852C17984514DD /* fish_thrash.m4a */; };
+		FB340E9117F4E84CB5AC24CA /* spuds_open_keeper.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C81C24B1928BEB966A473EEC /* spuds_open_keeper.m4a */; };
 		FBE559836154C2A02717E83D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E810E0DB291C3876062ED7B /* ContentView.swift */; };
+		FCCC1107BD4ABED9A3E84421 /* spuds_lg_ironjaw.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FF9D6FFD9C177DBB4104A0BB /* spuds_lg_ironjaw.m4a */; };
 		FE7B99F99927876867500A83 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E810E0DB291C3876062ED7B /* ContentView.swift */; };
+		FFFF2768AD235109048EC832 /* spuds_n_sixty.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 11ED9E79C5719F2D9B0294D8 /* spuds_n_sixty.m4a */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -129,11 +238,19 @@
 
 /* Begin PBXFileReference section */
 		00DF9A14BC028A7FF8E5D686 /* WeatherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherTests.swift; sourceTree = "<group>"; };
+		0263B398A50C9455EC2F8CA6 /* spuds_open_illbe.m4a */ = {isa = PBXFileReference; path = spuds_open_illbe.m4a; sourceTree = "<group>"; };
 		03B0E883F62008AFBE1CD596 /* line_run.mp4 */ = {isa = PBXFileReference; path = line_run.mp4; sourceTree = "<group>"; };
 		07529122BDE434164CF6FA86 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		0CF1DB6943235ECD7717B465 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0F301C0521C4803CA63D65A8 /* spuds_sp_yellowfin.m4a */ = {isa = PBXFileReference; path = spuds_sp_yellowfin.m4a; sourceTree = "<group>"; };
+		11ED9E79C5719F2D9B0294D8 /* spuds_n_sixty.m4a */ = {isa = PBXFileReference; path = spuds_n_sixty.m4a; sourceTree = "<group>"; };
+		127066A3D751D4106A80A9CF /* spuds_ph_pounds.m4a */ = {isa = PBXFileReference; path = spuds_ph_pounds.m4a; sourceTree = "<group>"; };
+		12BC598F8C5BD233321D80F9 /* spuds_n_sixteen.m4a */ = {isa = PBXFileReference; path = spuds_n_sixteen.m4a; sourceTree = "<group>"; };
 		134BD7B6FCF164C735EC2CD2 /* tuna_school.mp4 */ = {isa = PBXFileReference; path = tuna_school.mp4; sourceTree = "<group>"; };
+		16DAE15EBB90B49DB048600F /* spuds_sp_marlin.m4a */ = {isa = PBXFileReference; path = spuds_sp_marlin.m4a; sourceTree = "<group>"; };
 		18FAEA970817AA0F6AA48D72 /* dock.mp4 */ = {isa = PBXFileReference; path = dock.mp4; sourceTree = "<group>"; };
+		1ACF8332DE404507C26A6746 /* spuds_n_nine.m4a */ = {isa = PBXFileReference; path = spuds_n_nine.m4a; sourceTree = "<group>"; };
+		1D0800D00D3DF01DF4B7E410 /* spuds_ph_snap.m4a */ = {isa = PBXFileReference; path = spuds_ph_snap.m4a; sourceTree = "<group>"; };
 		2076A150D01F0D58A72F02A7 /* fish_waves_b.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = fish_waves_b.wav; sourceTree = "<group>"; };
 		240D14F500384CB874310746 /* CareerViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareerViews.swift; sourceTree = "<group>"; };
 		26008E65A2704C216128EE1F /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
@@ -143,28 +260,52 @@
 		3101A49C1CD49C0BDB3A499C /* fish_engine.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = fish_engine.wav; sourceTree = "<group>"; };
 		36D223ED66852C17984514DD /* fish_thrash.m4a */ = {isa = PBXFileReference; path = fish_thrash.m4a; sourceTree = "<group>"; };
 		36DFC53C6D7DCD53AB5FF2D1 /* ControlSchemeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlSchemeTests.swift; sourceTree = "<group>"; };
+		36E3F585C8D0673290F6C4DC /* spuds_n_eighty.m4a */ = {isa = PBXFileReference; path = spuds_n_eighty.m4a; sourceTree = "<group>"; };
+		37118E13698FAD9ADE02D901 /* spuds_n_eight.m4a */ = {isa = PBXFileReference; path = spuds_n_eight.m4a; sourceTree = "<group>"; };
 		37B14606CE77139EA82A56F3 /* Career.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Career.swift; sourceTree = "<group>"; };
+		3B7BDBAF5CEC82604C047B69 /* SpudsNarrator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpudsNarrator.swift; sourceTree = "<group>"; };
+		3BC815B74FC246C583CC99DA /* spuds_ph_dock.m4a */ = {isa = PBXFileReference; path = spuds_ph_dock.m4a; sourceTree = "<group>"; };
+		3D640B4066871ABED7FE2711 /* spuds_ph_bounty.m4a */ = {isa = PBXFileReference; path = spuds_ph_bounty.m4a; sourceTree = "<group>"; };
+		3E1E921FEE171A6347B5E0C1 /* spuds_n_seven.m4a */ = {isa = PBXFileReference; path = spuds_n_seven.m4a; sourceTree = "<group>"; };
+		3EB064D85987287F10D344C4 /* SpudsNarratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpudsNarratorTests.swift; sourceTree = "<group>"; };
 		3FFFF6A5883E3923F076A237 /* RemoteLinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteLinkTests.swift; sourceTree = "<group>"; };
+		425079C74D6F3D17878E4460 /* spuds_n_eleven.m4a */ = {isa = PBXFileReference; path = spuds_n_eleven.m4a; sourceTree = "<group>"; };
+		44483B4A0BF58C4B05FF48A2 /* spuds_n_fifty.m4a */ = {isa = PBXFileReference; path = spuds_n_fifty.m4a; sourceTree = "<group>"; };
+		452B96E4D586DD7E29C5D22F /* spuds_ph_release.m4a */ = {isa = PBXFileReference; path = spuds_ph_release.m4a; sourceTree = "<group>"; };
 		46092412C21F7D188BD3D3E9 /* fish_jump.m4a */ = {isa = PBXFileReference; path = fish_jump.m4a; sourceTree = "<group>"; };
 		47ADBED783F3996A8F8BCADA /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		4803096F259D6E037287426C /* SelectionViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionViews.swift; sourceTree = "<group>"; };
+		484770744CBBE396D1D79300 /* spuds_n_ten.m4a */ = {isa = PBXFileReference; path = spuds_n_ten.m4a; sourceTree = "<group>"; };
 		48A47C79615D317A5D47D5DE /* Simulation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Simulation.swift; sourceTree = "<group>"; };
 		4908810A29A9E1C24F464330 /* DeepSeaFishing.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = DeepSeaFishing.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4AE19C512DD246BB9EB7EB54 /* spuds_n_seventeen.m4a */ = {isa = PBXFileReference; path = spuds_n_seventeen.m4a; sourceTree = "<group>"; };
+		537150C35A5787FB2952509B /* spuds_sp_mahiMahi.m4a */ = {isa = PBXFileReference; path = spuds_sp_mahiMahi.m4a; sourceTree = "<group>"; };
 		5559947F52510E3B9EB1692C /* DeepSeaFishingApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepSeaFishingApp.swift; sourceTree = "<group>"; };
 		5CFBB5A90A181A6F1F238EC6 /* HapticsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticsManager.swift; sourceTree = "<group>"; };
 		619329D35B02AF4B62F2728E /* legend_fin.mp4 */ = {isa = PBXFileReference; path = legend_fin.mp4; sourceTree = "<group>"; };
 		6198872554EF09C2AE90792B /* fish_snap.m4a */ = {isa = PBXFileReference; path = fish_snap.m4a; sourceTree = "<group>"; };
+		61F277B5FC8905E57BA8AEE9 /* spuds_n_forty.m4a */ = {isa = PBXFileReference; path = spuds_n_forty.m4a; sourceTree = "<group>"; };
+		67C5CC4B685ED755BE160D47 /* spuds_n_four.m4a */ = {isa = PBXFileReference; path = spuds_n_four.m4a; sourceTree = "<group>"; };
 		688495AC9340C58F7CE06B28 /* DeepSeaFishingTV.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = DeepSeaFishingTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6C762A0DF08EBAF64C764F86 /* fish_tailwalk.m4a */ = {isa = PBXFileReference; path = fish_tailwalk.m4a; sourceTree = "<group>"; };
+		6DBA34D1DFF2F859B0A369A2 /* spuds_n_twenty.m4a */ = {isa = PBXFileReference; path = spuds_n_twenty.m4a; sourceTree = "<group>"; };
+		6DF452EDFAA217E6BFFB3CF2 /* spuds_n_thirty.m4a */ = {isa = PBXFileReference; path = spuds_n_thirty.m4a; sourceTree = "<group>"; };
 		6E55B06C4242674B9629674A /* fish_gulls.m4a */ = {isa = PBXFileReference; path = fish_gulls.m4a; sourceTree = "<group>"; };
 		73D3649D79046B6C139287C2 /* ControlsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlsView.swift; sourceTree = "<group>"; };
 		73D897DD1683824BEB3DD90E /* fish_drag.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = fish_drag.wav; sourceTree = "<group>"; };
+		73E8B86D1B339B89CEAEA514 /* spuds_n_eighteen.m4a */ = {isa = PBXFileReference; path = spuds_n_eighteen.m4a; sourceTree = "<group>"; };
+		74C21213D1406C476ECE1CC4 /* spuds_n_thirteen.m4a */ = {isa = PBXFileReference; path = spuds_n_thirteen.m4a; sourceTree = "<group>"; };
 		777C559AC0A24EF073553A32 /* billfish_jump.mp4 */ = {isa = PBXFileReference; path = billfish_jump.mp4; sourceTree = "<group>"; };
+		78100E23BA9F130C5CC43873 /* spuds_ph_hook.m4a */ = {isa = PBXFileReference; path = spuds_ph_hook.m4a; sourceTree = "<group>"; };
+		7A27FDF61F88F8D16856FECC /* spuds_n_seventy.m4a */ = {isa = PBXFileReference; path = spuds_n_seventy.m4a; sourceTree = "<group>"; };
 		7AA8498C10546324E1D0169E /* ControllerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControllerManager.swift; sourceTree = "<group>"; };
+		7C576E89DC21431C27CDBC0A /* spuds_sp_sailfish.m4a */ = {isa = PBXFileReference; path = spuds_sp_sailfish.m4a; sourceTree = "<group>"; };
 		7E2AE0B9EE36DA51921D8A4F /* EquipmentModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EquipmentModels.swift; sourceTree = "<group>"; };
 		7F0143F9D23475F527F4F3B8 /* fish_clicker.m4a */ = {isa = PBXFileReference; path = fish_clicker.m4a; sourceTree = "<group>"; };
+		86669A497CEB50EAFD23121E /* spuds_n_fourteen.m4a */ = {isa = PBXFileReference; path = spuds_n_fourteen.m4a; sourceTree = "<group>"; };
 		87F495B950570148A258A7D8 /* GameCenterManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCenterManager.swift; sourceTree = "<group>"; };
 		88542167A15AD68A28F647D6 /* GameViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewModel.swift; sourceTree = "<group>"; };
+		8979665EF7212E9A37705834 /* spuds_sp_swordfish.m4a */ = {isa = PBXFileReference; path = spuds_sp_swordfish.m4a; sourceTree = "<group>"; };
 		8983540B6580F15F4D7FC8BD /* AudioAssetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioAssetTests.swift; sourceTree = "<group>"; };
 		8D17F7EC4BF7918FF4CA03A4 /* LoopingVideoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoopingVideoView.swift; sourceTree = "<group>"; };
 		8E810E0DB291C3876062ED7B /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -172,27 +313,50 @@
 		8F61CE9AB7093FF93FE7C6E4 /* fish_cast.m4a */ = {isa = PBXFileReference; path = fish_cast.m4a; sourceTree = "<group>"; };
 		9FCF488FD3F9B15807228B19 /* CareerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareerTests.swift; sourceTree = "<group>"; };
 		A4A70F7E68FAD9E2074A6D20 /* FightView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FightView.swift; sourceTree = "<group>"; };
+		A5B3A57FF70D5A1AE0BFC071 /* spuds_ph_dollars.m4a */ = {isa = PBXFileReference; path = spuds_ph_dollars.m4a; sourceTree = "<group>"; };
 		A5BABFAE3EC0399C9E7D6A23 /* DeepSeaFishing.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DeepSeaFishing.entitlements; sourceTree = "<group>"; };
+		A74C5F17067BE09B6157B59F /* spuds_n_fifteen.m4a */ = {isa = PBXFileReference; path = spuds_n_fifteen.m4a; sourceTree = "<group>"; };
+		A7DE18DE4CA0CA611BF3F05A /* spuds_n_thousand.m4a */ = {isa = PBXFileReference; path = spuds_n_thousand.m4a; sourceTree = "<group>"; };
+		A8A5956638CD99A5F2256D84 /* spuds_open_hoowee.m4a */ = {isa = PBXFileReference; path = spuds_open_hoowee.m4a; sourceTree = "<group>"; };
 		A94BD649023411565A17D774 /* GameModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameModels.swift; sourceTree = "<group>"; };
 		AC741420AD65FAEBAE77DDE5 /* RemoteLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteLink.swift; sourceTree = "<group>"; };
 		AD2D20AA02BC231BA5466CBB /* MotionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionManager.swift; sourceTree = "<group>"; };
 		AD2EBEB7BB6BA92EB7C8E322 /* DeepSeaFishingTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DeepSeaFishingTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AE5A0E3E4708E8B4A63F94BA /* spuds_sp_tuna.m4a */ = {isa = PBXFileReference; path = spuds_sp_tuna.m4a; sourceTree = "<group>"; };
+		B36A3A600FEF8DD58FC8F8BB /* spuds_record.m4a */ = {isa = PBXFileReference; path = spuds_record.m4a; sourceTree = "<group>"; };
+		B6572E537A2F65CF1AFBEB26 /* spuds_lg_scarback.m4a */ = {isa = PBXFileReference; path = spuds_lg_scarback.m4a; sourceTree = "<group>"; };
 		B80BA13DB3D02CFE54BECF94 /* fish_creak.m4a */ = {isa = PBXFileReference; path = fish_creak.m4a; sourceTree = "<group>"; };
+		B8766D2329D117E93605234C /* spuds_sp_wahoo.m4a */ = {isa = PBXFileReference; path = spuds_sp_wahoo.m4a; sourceTree = "<group>"; };
 		BE8ACA83100B77B6DFAA4829 /* AudioManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioManager.swift; sourceTree = "<group>"; };
 		BFFBC3EBCEE38E7E0D930FFB /* fish_landed.mp4 */ = {isa = PBXFileReference; path = fish_landed.mp4; sourceTree = "<group>"; };
+		C14C36F5E575A7113A7F902A /* spuds_sp_mako.m4a */ = {isa = PBXFileReference; path = spuds_sp_mako.m4a; sourceTree = "<group>"; };
+		C3299E62E599CE6455697587 /* spuds_n_three.m4a */ = {isa = PBXFileReference; path = spuds_n_three.m4a; sourceTree = "<group>"; };
 		C64B4BD065ACD5C964A8C127 /* Weather.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Weather.swift; sourceTree = "<group>"; };
+		C792ABB583737F71355EB634 /* spuds_n_twelve.m4a */ = {isa = PBXFileReference; path = spuds_n_twelve.m4a; sourceTree = "<group>"; };
+		C81C24B1928BEB966A473EEC /* spuds_open_keeper.m4a */ = {isa = PBXFileReference; path = spuds_open_keeper.m4a; sourceTree = "<group>"; };
 		CE8089E0ED27389711693D86 /* ControlScheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlScheme.swift; sourceTree = "<group>"; };
 		CFDD532AB5438E179856D84D /* PadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadView.swift; sourceTree = "<group>"; };
 		CFE549CC7A52EE562466FAFD /* DeepSeaFishingTV.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DeepSeaFishingTV.entitlements; sourceTree = "<group>"; };
 		D4A5DEB63508C204E6EC834E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		D5B3248B5A734C2BC7F94F57 /* spuds_n_ninety.m4a */ = {isa = PBXFileReference; path = spuds_n_ninety.m4a; sourceTree = "<group>"; };
 		D7BB7CA5478FA023B98E6B53 /* home_sunrise.mp4 */ = {isa = PBXFileReference; path = home_sunrise.mp4; sourceTree = "<group>"; };
+		D8A65D90FE18C516A3874FB3 /* spuds_lg_grayGhost.m4a */ = {isa = PBXFileReference; path = spuds_lg_grayGhost.m4a; sourceTree = "<group>"; };
 		DAE307A1830207E68A9250BE /* fish_gaff.m4a */ = {isa = PBXFileReference; path = fish_gaff.m4a; sourceTree = "<group>"; };
+		DD049ED7CA50F64111BFFE5D /* spuds_ph_legendsnap.m4a */ = {isa = PBXFileReference; path = spuds_ph_legendsnap.m4a; sourceTree = "<group>"; };
+		DE65AF98F6EE6BC058EF613A /* spuds_n_nineteen.m4a */ = {isa = PBXFileReference; path = spuds_n_nineteen.m4a; sourceTree = "<group>"; };
 		E18F961945ABFA3A257FC0AD /* ResultViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultViews.swift; sourceTree = "<group>"; };
+		E32A2524996064828D197323 /* spuds_ph_fetch.m4a */ = {isa = PBXFileReference; path = spuds_ph_fetch.m4a; sourceTree = "<group>"; };
 		E679D6FD57403A3A76776061 /* SeededGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeededGenerator.swift; sourceTree = "<group>"; };
+		E7FD31FC505C0DF49D4449C2 /* spuds_n_five.m4a */ = {isa = PBXFileReference; path = spuds_n_five.m4a; sourceTree = "<group>"; };
+		EBF2218F0F98FF76C8CF4721 /* spuds_n_one.m4a */ = {isa = PBXFileReference; path = spuds_n_one.m4a; sourceTree = "<group>"; };
 		F025694330C13502CEBE31AB /* line_snapped.mp4 */ = {isa = PBXFileReference; path = line_snapped.mp4; sourceTree = "<group>"; };
 		F0345F71EBF759999A583AB6 /* FightEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FightEngine.swift; sourceTree = "<group>"; };
 		F1B0E11342A9AD84FFC9B101 /* fish_waves_a.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = fish_waves_a.wav; sourceTree = "<group>"; };
+		F5EB9336E50128EAE94A57AB /* spuds_n_six.m4a */ = {isa = PBXFileReference; path = spuds_n_six.m4a; sourceTree = "<group>"; };
 		F6786E1B890E2851E91FED5B /* rod_wake.mp4 */ = {isa = PBXFileReference; path = rod_wake.mp4; sourceTree = "<group>"; };
+		F817DBAAB40E8B306738598C /* spuds_n_two.m4a */ = {isa = PBXFileReference; path = spuds_n_two.m4a; sourceTree = "<group>"; };
+		F8D5913EC4C5C5D80D7E8BA1 /* spuds_n_hundred.m4a */ = {isa = PBXFileReference; path = spuds_n_hundred.m4a; sourceTree = "<group>"; };
+		FF9D6FFD9C177DBB4104A0BB /* spuds_lg_ironjaw.m4a */ = {isa = PBXFileReference; path = spuds_lg_ironjaw.m4a; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -233,6 +397,66 @@
 			);
 			sourceTree = "<group>";
 		};
+		46486A0296D28D1C3D377FB6 /* Spuds */ = {
+			isa = PBXGroup;
+			children = (
+				D8A65D90FE18C516A3874FB3 /* spuds_lg_grayGhost.m4a */,
+				FF9D6FFD9C177DBB4104A0BB /* spuds_lg_ironjaw.m4a */,
+				B6572E537A2F65CF1AFBEB26 /* spuds_lg_scarback.m4a */,
+				37118E13698FAD9ADE02D901 /* spuds_n_eight.m4a */,
+				73E8B86D1B339B89CEAEA514 /* spuds_n_eighteen.m4a */,
+				36E3F585C8D0673290F6C4DC /* spuds_n_eighty.m4a */,
+				425079C74D6F3D17878E4460 /* spuds_n_eleven.m4a */,
+				A74C5F17067BE09B6157B59F /* spuds_n_fifteen.m4a */,
+				44483B4A0BF58C4B05FF48A2 /* spuds_n_fifty.m4a */,
+				E7FD31FC505C0DF49D4449C2 /* spuds_n_five.m4a */,
+				61F277B5FC8905E57BA8AEE9 /* spuds_n_forty.m4a */,
+				67C5CC4B685ED755BE160D47 /* spuds_n_four.m4a */,
+				86669A497CEB50EAFD23121E /* spuds_n_fourteen.m4a */,
+				F8D5913EC4C5C5D80D7E8BA1 /* spuds_n_hundred.m4a */,
+				1ACF8332DE404507C26A6746 /* spuds_n_nine.m4a */,
+				DE65AF98F6EE6BC058EF613A /* spuds_n_nineteen.m4a */,
+				D5B3248B5A734C2BC7F94F57 /* spuds_n_ninety.m4a */,
+				EBF2218F0F98FF76C8CF4721 /* spuds_n_one.m4a */,
+				3E1E921FEE171A6347B5E0C1 /* spuds_n_seven.m4a */,
+				4AE19C512DD246BB9EB7EB54 /* spuds_n_seventeen.m4a */,
+				7A27FDF61F88F8D16856FECC /* spuds_n_seventy.m4a */,
+				F5EB9336E50128EAE94A57AB /* spuds_n_six.m4a */,
+				12BC598F8C5BD233321D80F9 /* spuds_n_sixteen.m4a */,
+				11ED9E79C5719F2D9B0294D8 /* spuds_n_sixty.m4a */,
+				484770744CBBE396D1D79300 /* spuds_n_ten.m4a */,
+				74C21213D1406C476ECE1CC4 /* spuds_n_thirteen.m4a */,
+				6DF452EDFAA217E6BFFB3CF2 /* spuds_n_thirty.m4a */,
+				A7DE18DE4CA0CA611BF3F05A /* spuds_n_thousand.m4a */,
+				C3299E62E599CE6455697587 /* spuds_n_three.m4a */,
+				C792ABB583737F71355EB634 /* spuds_n_twelve.m4a */,
+				6DBA34D1DFF2F859B0A369A2 /* spuds_n_twenty.m4a */,
+				F817DBAAB40E8B306738598C /* spuds_n_two.m4a */,
+				A8A5956638CD99A5F2256D84 /* spuds_open_hoowee.m4a */,
+				0263B398A50C9455EC2F8CA6 /* spuds_open_illbe.m4a */,
+				C81C24B1928BEB966A473EEC /* spuds_open_keeper.m4a */,
+				3D640B4066871ABED7FE2711 /* spuds_ph_bounty.m4a */,
+				3BC815B74FC246C583CC99DA /* spuds_ph_dock.m4a */,
+				A5B3A57FF70D5A1AE0BFC071 /* spuds_ph_dollars.m4a */,
+				E32A2524996064828D197323 /* spuds_ph_fetch.m4a */,
+				78100E23BA9F130C5CC43873 /* spuds_ph_hook.m4a */,
+				DD049ED7CA50F64111BFFE5D /* spuds_ph_legendsnap.m4a */,
+				127066A3D751D4106A80A9CF /* spuds_ph_pounds.m4a */,
+				452B96E4D586DD7E29C5D22F /* spuds_ph_release.m4a */,
+				1D0800D00D3DF01DF4B7E410 /* spuds_ph_snap.m4a */,
+				B36A3A600FEF8DD58FC8F8BB /* spuds_record.m4a */,
+				537150C35A5787FB2952509B /* spuds_sp_mahiMahi.m4a */,
+				C14C36F5E575A7113A7F902A /* spuds_sp_mako.m4a */,
+				16DAE15EBB90B49DB048600F /* spuds_sp_marlin.m4a */,
+				7C576E89DC21431C27CDBC0A /* spuds_sp_sailfish.m4a */,
+				8979665EF7212E9A37705834 /* spuds_sp_swordfish.m4a */,
+				AE5A0E3E4708E8B4A63F94BA /* spuds_sp_tuna.m4a */,
+				B8766D2329D117E93605234C /* spuds_sp_wahoo.m4a */,
+				0F301C0521C4803CA63D65A8 /* spuds_sp_yellowfin.m4a */,
+			);
+			path = Spuds;
+			sourceTree = "<group>";
+		};
 		616A2AAC6F1FE429FC198D07 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -262,6 +486,7 @@
 				3FFFF6A5883E3923F076A237 /* RemoteLinkTests.swift */,
 				E679D6FD57403A3A76776061 /* SeededGenerator.swift */,
 				48A47C79615D317A5D47D5DE /* Simulation.swift */,
+				3EB064D85987287F10D344C4 /* SpudsNarratorTests.swift */,
 				00DF9A14BC028A7FF8E5D686 /* WeatherTests.swift */,
 			);
 			path = DeepSeaFishingTests;
@@ -297,6 +522,7 @@
 				AC741420AD65FAEBAE77DDE5 /* RemoteLink.swift */,
 				E18F961945ABFA3A257FC0AD /* ResultViews.swift */,
 				4803096F259D6E037287426C /* SelectionViews.swift */,
+				3B7BDBAF5CEC82604C047B69 /* SpudsNarrator.swift */,
 				C64B4BD065ACD5C964A8C127 /* Weather.swift */,
 			);
 			path = DeepSeaFishing;
@@ -305,6 +531,7 @@
 		D5C76D627018B8E700F88027 /* Sounds */ = {
 			isa = PBXGroup;
 			children = (
+				46486A0296D28D1C3D377FB6 /* Spuds */,
 				8F61CE9AB7093FF93FE7C6E4 /* fish_cast.m4a */,
 				7F0143F9D23475F527F4F3B8 /* fish_clicker.m4a */,
 				B80BA13DB3D02CFE54BECF94 /* fish_creak.m4a */,
@@ -456,6 +683,59 @@
 				AE7CEB93CBFA1B8D9F0108D2 /* line_run.mp4 in Resources */,
 				C22D0D5FD9B66C4FD7F2ED59 /* line_snapped.mp4 in Resources */,
 				396230E6A9A04728FAD5FB4D /* rod_wake.mp4 in Resources */,
+				43B24CF54532274782E05359 /* spuds_lg_grayGhost.m4a in Resources */,
+				FCCC1107BD4ABED9A3E84421 /* spuds_lg_ironjaw.m4a in Resources */,
+				6E6C1A9E1EEC1CD88C70B2AD /* spuds_lg_scarback.m4a in Resources */,
+				5D4715D238BA8628E78EEBD0 /* spuds_n_eight.m4a in Resources */,
+				72E941E7E654C5E8501B16CA /* spuds_n_eighteen.m4a in Resources */,
+				0F21A3F0D6DAA60D35D0EECB /* spuds_n_eighty.m4a in Resources */,
+				3D90EC3A87B5F0AD352417D0 /* spuds_n_eleven.m4a in Resources */,
+				38A601A2F4E876DA44FA7371 /* spuds_n_fifteen.m4a in Resources */,
+				8EE374F04E2448FC14C2737E /* spuds_n_fifty.m4a in Resources */,
+				F09793877AA9B2A6E105EA3C /* spuds_n_five.m4a in Resources */,
+				76DE4C5B0E887A45F8075420 /* spuds_n_forty.m4a in Resources */,
+				BD20FC794758D74CA8A3D148 /* spuds_n_four.m4a in Resources */,
+				A1CCBE83C5680BA81E8177FA /* spuds_n_fourteen.m4a in Resources */,
+				705096663DDBC98FDB9F1DE8 /* spuds_n_hundred.m4a in Resources */,
+				5B12858BE0CA76E3BF37154A /* spuds_n_nine.m4a in Resources */,
+				54D40672ABB977070C3C250E /* spuds_n_nineteen.m4a in Resources */,
+				CD8C9A42C9FA3D01771C781B /* spuds_n_ninety.m4a in Resources */,
+				7D206EFDAA75C11C63973201 /* spuds_n_one.m4a in Resources */,
+				6A8DE58E3D13995E5A230AC6 /* spuds_n_seven.m4a in Resources */,
+				794322507422E6E4EBEA15AC /* spuds_n_seventeen.m4a in Resources */,
+				12823A4A6111F97268A81AA8 /* spuds_n_seventy.m4a in Resources */,
+				BAAAA544F4AB01E7EA00445F /* spuds_n_six.m4a in Resources */,
+				68299FFC35918DBA011A4FE5 /* spuds_n_sixteen.m4a in Resources */,
+				471020E7459492D5197D1255 /* spuds_n_sixty.m4a in Resources */,
+				828CB79C37C235C182ED2994 /* spuds_n_ten.m4a in Resources */,
+				F93B3BC12F2DD2D249EFA15B /* spuds_n_thirteen.m4a in Resources */,
+				61946EBA648172A0B738D608 /* spuds_n_thirty.m4a in Resources */,
+				480FA7B76101B30E3942120D /* spuds_n_thousand.m4a in Resources */,
+				E59292AB06D6134B781025D3 /* spuds_n_three.m4a in Resources */,
+				C0C3C693A6A56A146CF3EBC8 /* spuds_n_twelve.m4a in Resources */,
+				22FB574823A3764D0034D1A8 /* spuds_n_twenty.m4a in Resources */,
+				051376D0267A60B4703CBAA3 /* spuds_n_two.m4a in Resources */,
+				C3ED5817AC33A21F4D256D32 /* spuds_open_hoowee.m4a in Resources */,
+				D9A6E3F5DA67929887A3C473 /* spuds_open_illbe.m4a in Resources */,
+				2A78FA5FB9F945E43F4852C2 /* spuds_open_keeper.m4a in Resources */,
+				5820896DD734BD4F2BCDC490 /* spuds_ph_bounty.m4a in Resources */,
+				0FA79FC64ECC2CB345820D48 /* spuds_ph_dock.m4a in Resources */,
+				3664669144FB43D8A2E752DD /* spuds_ph_dollars.m4a in Resources */,
+				2F8E3DCB15ADD63B39B1D4E8 /* spuds_ph_fetch.m4a in Resources */,
+				DFE6F5176811F53C1B1A488E /* spuds_ph_hook.m4a in Resources */,
+				F1D55F04722E0060CED594C3 /* spuds_ph_legendsnap.m4a in Resources */,
+				8DBF26C1D763E0E4C1E0C894 /* spuds_ph_pounds.m4a in Resources */,
+				655AD61BCB23AC9BBC18CC4D /* spuds_ph_release.m4a in Resources */,
+				43EE2FBE42514AF2CE678E55 /* spuds_ph_snap.m4a in Resources */,
+				1FD5CA58491065582F9F1DBB /* spuds_record.m4a in Resources */,
+				6925F3EDA730C7F56F56CE7E /* spuds_sp_mahiMahi.m4a in Resources */,
+				C8E460FD5413FE196B7607EF /* spuds_sp_mako.m4a in Resources */,
+				F49FFE7597865DD9A26171EA /* spuds_sp_marlin.m4a in Resources */,
+				43D05E09445B08998584D61D /* spuds_sp_sailfish.m4a in Resources */,
+				2B1B1CFD605815C56ED76AB3 /* spuds_sp_swordfish.m4a in Resources */,
+				2712574AF7A94F3E6512CBD4 /* spuds_sp_tuna.m4a in Resources */,
+				9F81EF78E382355D50B71CD4 /* spuds_sp_wahoo.m4a in Resources */,
+				E4B33B51CF3224127CB3D081 /* spuds_sp_yellowfin.m4a in Resources */,
 				1ACA1CAC9C37B468F8CDE29C /* tuna_school.mp4 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -490,6 +770,59 @@
 				2E09C135C4BA948CA55A3020 /* line_run.mp4 in Resources */,
 				E5E3876667F1D7363F24BB44 /* line_snapped.mp4 in Resources */,
 				4C8F486BC330B0CF52553662 /* rod_wake.mp4 in Resources */,
+				BD1046B43E4CC6810F8503CF /* spuds_lg_grayGhost.m4a in Resources */,
+				9364241DB791F5B54AF26BEF /* spuds_lg_ironjaw.m4a in Resources */,
+				08198AF7EEF97F3A46EA6A6B /* spuds_lg_scarback.m4a in Resources */,
+				625CA2D7A83F9DBB95CF2B56 /* spuds_n_eight.m4a in Resources */,
+				32C463F9CADE959269E3AAB3 /* spuds_n_eighteen.m4a in Resources */,
+				A00D746CBA2742DDF9023C26 /* spuds_n_eighty.m4a in Resources */,
+				85837EB20B3B37B85E1487C9 /* spuds_n_eleven.m4a in Resources */,
+				D5A73C60696429A1A1CB5C7B /* spuds_n_fifteen.m4a in Resources */,
+				6183C4A4EBB002B596908931 /* spuds_n_fifty.m4a in Resources */,
+				A5203CA32EC5B615D133C564 /* spuds_n_five.m4a in Resources */,
+				03F875B8266DC9251233CEE5 /* spuds_n_forty.m4a in Resources */,
+				9721347D812E29A160150169 /* spuds_n_four.m4a in Resources */,
+				4242FD2C76B593DC2FC869DB /* spuds_n_fourteen.m4a in Resources */,
+				0826B1D6450DD9482EB69463 /* spuds_n_hundred.m4a in Resources */,
+				A23BBF732771B8EF8F90773B /* spuds_n_nine.m4a in Resources */,
+				D4B65DBBD4A8988F47D64752 /* spuds_n_nineteen.m4a in Resources */,
+				727CA79695D42477F8BF0CDD /* spuds_n_ninety.m4a in Resources */,
+				43C532CE1E8106A8C730D7A3 /* spuds_n_one.m4a in Resources */,
+				689B0E3FEBAFD38C4029E828 /* spuds_n_seven.m4a in Resources */,
+				2A9D0EC3E828D7FE1EB59D53 /* spuds_n_seventeen.m4a in Resources */,
+				B0121337D82EF682027694D2 /* spuds_n_seventy.m4a in Resources */,
+				0AB340BFA5B7D7384D295EBE /* spuds_n_six.m4a in Resources */,
+				DF37CEE1B1EC4082CB870722 /* spuds_n_sixteen.m4a in Resources */,
+				FFFF2768AD235109048EC832 /* spuds_n_sixty.m4a in Resources */,
+				3DC55075B527D8E0717D1EFF /* spuds_n_ten.m4a in Resources */,
+				755A9109C01CDD4B7405A12A /* spuds_n_thirteen.m4a in Resources */,
+				17074C9BD1579417F9506114 /* spuds_n_thirty.m4a in Resources */,
+				98B115BEFA1DBC21B3921575 /* spuds_n_thousand.m4a in Resources */,
+				217887D3A9F4E89C5A301D8C /* spuds_n_three.m4a in Resources */,
+				A5F39629DF30F91E21F324C1 /* spuds_n_twelve.m4a in Resources */,
+				5D11F57391995F5C5EE802A1 /* spuds_n_twenty.m4a in Resources */,
+				EF9B64F720FE905436CAEA53 /* spuds_n_two.m4a in Resources */,
+				0A7F56F0B6F78B6130E11A58 /* spuds_open_hoowee.m4a in Resources */,
+				5047A6A4D7E703B3797FE601 /* spuds_open_illbe.m4a in Resources */,
+				FB340E9117F4E84CB5AC24CA /* spuds_open_keeper.m4a in Resources */,
+				63113C7BD060763978539B16 /* spuds_ph_bounty.m4a in Resources */,
+				6A6D0616B6663384C973B37C /* spuds_ph_dock.m4a in Resources */,
+				D04984981255353B4476D85F /* spuds_ph_dollars.m4a in Resources */,
+				E2B01BFEE1A67052D0B72530 /* spuds_ph_fetch.m4a in Resources */,
+				7E2428547D5535C254AB2726 /* spuds_ph_hook.m4a in Resources */,
+				74C23632A2370944EF8124F1 /* spuds_ph_legendsnap.m4a in Resources */,
+				8F18C98E852B5E4540EBB64A /* spuds_ph_pounds.m4a in Resources */,
+				F304C0237680DC43B39AD568 /* spuds_ph_release.m4a in Resources */,
+				65C2A506C7D099429458DC75 /* spuds_ph_snap.m4a in Resources */,
+				6709D7D8871E0E4F2CA2CB6A /* spuds_record.m4a in Resources */,
+				8A078FE202B6A093165EBDFB /* spuds_sp_mahiMahi.m4a in Resources */,
+				93CA573AF6811EDBB290647B /* spuds_sp_mako.m4a in Resources */,
+				4E10B0577AF11BA69C869763 /* spuds_sp_marlin.m4a in Resources */,
+				29DB41B01E3997D9589A3FFE /* spuds_sp_sailfish.m4a in Resources */,
+				7AB21DF7BF6EF7666A9F9EB6 /* spuds_sp_swordfish.m4a in Resources */,
+				55F8A171BFF8B16D59CE66F5 /* spuds_sp_tuna.m4a in Resources */,
+				E77792636E4D3E4BC706E78B /* spuds_sp_wahoo.m4a in Resources */,
+				5B7DBF22DD73259136F29E38 /* spuds_sp_yellowfin.m4a in Resources */,
 				7DF1D9FE112B335276CBCBA6 /* tuna_school.mp4 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -523,6 +856,7 @@
 				F2A6557FF578F0D306F58ED1 /* RemoteLink.swift in Sources */,
 				3E2A1F37176724B1EE0A48FB /* ResultViews.swift in Sources */,
 				CF0452F31F5AD70B4F623F7C /* SelectionViews.swift in Sources */,
+				23B178B3EAEA7DE934043D70 /* SpudsNarrator.swift in Sources */,
 				7FCD178639660EC74B0CFF1D /* Weather.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -553,6 +887,7 @@
 				EE4308DBBE51F0A13F435A77 /* RemoteLink.swift in Sources */,
 				1FC74631F997FE1277FB81D4 /* ResultViews.swift in Sources */,
 				00962F0F513360881E62F118 /* SelectionViews.swift in Sources */,
+				5FC6293E6D35A9DC6D8F1D32 /* SpudsNarrator.swift in Sources */,
 				AE803F995B7864285960717C /* Weather.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -568,6 +903,7 @@
 				E9F8888FD1580FFE81B128E0 /* RemoteLinkTests.swift in Sources */,
 				BD9BE4E86CF53B921780E081 /* SeededGenerator.swift in Sources */,
 				3562B35EEA56658126BF4F20 /* Simulation.swift in Sources */,
+				67D4E310DF4D640D9D95AA5F /* SpudsNarratorTests.swift in Sources */,
 				CFF3E8050AB74B895884F32B /* WeatherTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
