@@ -39,6 +39,7 @@ final class GameViewModel {
     var phase: GamePhase = .home {
         didSet {
             updateAudioScene()
+            phaseChangedAt = Date()
             if case .result = phase { resultShownAt = Date() }
             if remoteHost.isConnected { remoteHost.send(.fighting(phase == .fighting)) }
         }
@@ -65,8 +66,33 @@ final class GameViewModel {
     private(set) var allTimeBestSpeciesName: String?
 
     private var fight: FightEngine?
-    var tension: Double { fight?.tension ?? 0 }
-    var progress: Double { fight?.progress ?? 0 }
+    /// The fight, when a game controller is the rod.
+    private var rod: RodFight?
+    var isRodFight: Bool { rod != nil }
+    var runDirection: RunDirection? { rod?.run }
+    var tension: Double { rod?.tension ?? fight?.tension ?? 0 }
+    var progress: Double { rod?.progress ?? fight?.progress ?? 0 }
+    var feetFromBoat: Int { currentFish?.species.feetFromBoat(progress: progress) ?? 0 }
+
+    // Controller fight bookkeeping.
+    @ObservationIgnored private var strikeAt = Date.distantPast
+    @ObservationIgnored private var hasStruck = false
+    @ObservationIgnored private var hookWindowEnds = Date.distantPast
+    @ObservationIgnored private var wasReeling = false
+    @ObservationIgnored private var lastRodTick = Date()
+    @ObservationIgnored private var lastRodCue = Date.distantPast
+    @ObservationIgnored private var lastRodPulse = Date.distantPast
+    @ObservationIgnored private var lastEaseSound = Date.distantPast
+    @ObservationIgnored private var reelTurn = 0.0
+    @ObservationIgnored private var tapReelUntil = Date.distantPast
+    @ObservationIgnored private var tapEaseUntil = Date.distantPast
+    @ObservationIgnored private var milestones: [Int] = []
+    @ObservationIgnored private var phaseChangedAt = Date.distantPast
+    /// The last target and outfit, so the reel button can cast for them again.
+    private var lastTarget: (species: FishSpecies, kit: EquipmentKit)?
+
+    var difficulty = Difficulty.saved { didSet { Difficulty.saved = difficulty } }
+    var musicLevel = MusicLevel.saved { didSet { audio.music.level = musicLevel } }
 
     private var timer: Timer?
     private let bestWeightKey = "DeepSeaFishing.bestWeight"
@@ -359,7 +385,11 @@ final class GameViewModel {
             modifiers = m
         }
         currentFish = fish
-        fight = FightEngine(fish: fish, modifiers: modifiers)
+        lastTarget = (species, selectedKit)
+        var tuned = modifiers
+        difficulty.apply(to: &tuned)
+        if controller.isConnected { return beginRodFight(fish, modifiers: tuned) }
+        fight = FightEngine(fish: fish, modifiers: tuned)
         phase = .fighting
 
         let mismatchWarning = isGearMatched ? "" : " Your gear doesn't match this fish, so the fight will be tougher."
@@ -371,23 +401,163 @@ final class GameViewModel {
         buzz { $0.playBite() }
         audio.playCast()
         audio.playBite()
+        audio.music.startFight(isLegend: fish.legendName != nil)
         motion.start()
         startTimer()
+    }
+
+    // MARK: - Controller fight
+
+    private func beginRodFight(_ fish: Fish, modifiers: FightModifiers) {
+        rod = RodFight(fish: fish, modifiers: modifiers)
+        phase = .fighting
+        // A legend's entrance is worth hearing before the fight begins.
+        var delay = 1.4
+        let warning = isGearMatched ? "" : " Your gear doesn't match this fish, so the fight will be tougher."
+        if let name = fish.legendName, let legend = Legend.allCases.first(where: { $0.name == name }) {
+            announce(legend.hookLine + warning)
+            delay = 9
+        } else if !warning.isEmpty {
+            announce("Casting." + warning)
+            delay = 4.5
+        }
+        strikeAt = Date().addingTimeInterval(delay)
+        hasStruck = false
+        wasReeling = true
+        lastRodTick = Date()
+        reelTurn = 0
+        milestones = [100, 50, 20].filter { Double($0) < fish.species.lineOutAtStrike * 0.75 }
+        controller.rodMode = true
+        audio.playCast()
+        audio.playBite(after: delay)
+        motion.start()
+        timer?.invalidate()
+        timer = Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { [weak self] _ in self?.rodTick() }
+    }
+
+    private func rodTick() {
+        guard phase == .fighting, var rod, let fish = currentFish else { return }
+        let now = Date()
+        let dt = min(0.1, now.timeIntervalSince(lastRodTick))
+        lastRodTick = now
+
+        var input = controller.rodInput
+        if now < tapReelUntil { input.reel = max(input.reel, 0.8) }
+        if now < tapEaseUntil { input.give = max(input.give, 0.8) }
+        switch motion.tiltState {
+        case .reeling: input.reel = max(input.reel, 0.6)
+        case .easing: input.give = max(input.give, 0.6)
+        case .neutral: break
+        }
+        let isReeling = input.reel > 0.3
+        defer { wasReeling = isReeling }
+
+        if !hasStruck {
+            guard now >= strikeAt else { return }
+            hasStruck = true
+            hookWindowEnds = now.addingTimeInterval(1.3)
+            buzz { $0.playBite() }
+            audio.music.startFight(isLegend: fish.legendName != nil)
+            if fish.legendName == nil { announce("Fish on! \(fish.species.displayName).") }
+        }
+        // A fresh squeeze right after the strike sets the hook.
+        if now < hookWindowEnds, isReeling, !wasReeling {
+            hookWindowEnds = .distantPast
+            rod.setHook()
+            buzz { $0.playLanded() }
+            announce("Good hook set!")
+        }
+
+        for event in rod.advance(by: dt, input: input) {
+            switch event {
+            case .runStarted(let direction):
+                audio.setFishRunning(true)
+                audio.playRun(for: fish.species, direction: direction)
+                buzz { $0.playRun(for: fish.species) }
+                controller.rumbleSide(direction, for: fish.species)
+                announce("Running \(direction.name)! \(fish.species.feetFromBoat(progress: rod.progress)) feet.")
+            case .runEnded:
+                audio.setFishRunning(false)
+                announce("Reel!")
+            case .atTheBoat:
+                announce("It sees the boat! One last run.")
+            }
+        }
+        self.rod = rod
+
+        let feet = fish.species.feetFromBoat(progress: rod.progress)
+        if let next = milestones.first, feet <= next {
+            milestones.removeFirst()
+            if rod.run == nil { announce("\(next) feet.") }
+        }
+
+        // The spool ticks faster the faster it turns.
+        reelTurn += input.reel * dt
+        if reelTurn > 0.085 {
+            reelTurn = 0
+            audio.playReelClick()
+        }
+        if input.give > 0.1, now.timeIntervalSince(lastEaseSound) > 0.4 {
+            lastEaseSound = now
+            audio.playEase()
+        }
+        audio.updateTension(rod.tension)
+        audio.music.updateFight(progress: rod.progress, isRunning: rod.run != nil, isLegend: fish.legendName != nil)
+        controller.setTriggerTension(rod.tension)
+        if now.timeIntervalSince(lastRodCue) >= 0.1 {
+            lastRodCue = now
+            buzz { $0.updateTension(rod.tension) }
+        }
+        if now.timeIntervalSince(lastRodPulse) >= 1 {
+            lastRodPulse = now
+            audio.playProgressPulse(rod.progress)
+        }
+
+        switch rod.outcome {
+        case .snapped: landFish(fish, landed: false)
+        case .landed: landFish(fish, landed: true)
+        case .ongoing: break
+        }
+    }
+
+    /// The reel button outside a fight: carry on, then cast for the same fish.
+    private func controllerConfirm() {
+        guard Date().timeIntervalSince(phaseChangedAt) > 1.0 else { return }
+        switch phase {
+        case .result:
+            acknowledgeResult()
+        case .idle, .atSea:
+            guard let target = lastTarget, targetableSpecies.contains(target.species), availableKits.contains(target.kit),
+                  mode == .career ? (career?.trip?.castsLeft ?? 0) > 0 : castsRemaining > 0
+            else { return }
+            selectedKit = target.kit
+            useLiveBait = false
+            phase = .selectingGear(target.species)
+            cast()
+        default:
+            break
+        }
     }
 
     /// Re-speaks the current fight state on demand (VoiceOver magic tap).
     func announceCurrentState() {
         guard phase == .fighting, let fish = currentFish else { return }
+        if let rod {
+            let state = !hasStruck ? "Waiting for the strike." : rod.run.map { "Running \($0.name): ease off and lean \($0.opposite.name)." } ?? "Resting: reel."
+            announce("\(fish.legendName ?? fish.species.displayName), \(feetFromBoat) feet from the boat. \(state) Tension \(Int(rod.tension * 100)) percent.")
+            return
+        }
         let mismatchNote = isGearMatched ? "" : " Gear mismatched."
         announce(
             "Fighting \(fish.legendName ?? "a \(fish.species.displayName)"). "
-            + "Line to shore \(Int(progress * 100)) percent. "
+            + "\(feetFromBoat) feet from the boat. "
             + "Tension \(Int(tension * 100)) percent.\(mismatchNote)"
         )
     }
 
     func reelIn(multiplier: Double = 1.0) {
         guard phase == .fighting else { return }
+        if rod != nil { tapReelUntil = Date().addingTimeInterval(0.35); return }
         fight?.reel(multiplier: multiplier)
         buzz { $0.updateTension(tension) }
         audio.updateTension(tension)
@@ -397,6 +567,7 @@ final class GameViewModel {
 
     func easeLine(multiplier: Double = 1.0) {
         guard phase == .fighting else { return }
+        if rod != nil { tapEaseUntil = Date().addingTimeInterval(0.35); return }
         fight?.ease(multiplier: multiplier)
         buzz { $0.updateTension(tension) }
         audio.updateTension(tension)
@@ -407,6 +578,7 @@ final class GameViewModel {
         audio.stopNarration()
         currentFish = nil
         fight = nil
+        rod = nil
         if mode == .career {
             if (career?.trip?.castsLeft ?? 0) == 0 {
                 returnToDock()
@@ -436,7 +608,7 @@ final class GameViewModel {
         let ran = fight.tick()
         if ran {
             let who = fish.legendName ?? "The \(fish.species.displayName.lowercased())"
-            announce("\(who) \(fish.species.runDescription)!")
+            announce("\(who) runs! \(fish.species.feetFromBoat(progress: fight.progress)) feet from the boat.")
             buzz { $0.playRun(for: fish.species) }
             audio.playRun(for: fish.species)
         }
@@ -457,6 +629,7 @@ final class GameViewModel {
         buzz { $0.updateTension(tension) }
         audio.updateTension(tension)
         audio.playProgressPulse(progress)
+        audio.music.updateFight(progress: progress, isRunning: ran, isLegend: fish.legendName != nil)
 
         // A run's tension spike used to be able to end the fight in the same
         // tick its haptic/audio cue started - 0ms reaction time. Skip the snap
@@ -477,6 +650,7 @@ final class GameViewModel {
     private func landFish(_ fish: Fish, landed: Bool) {
         stopTimer()
         motion.stop()
+        controller.rodMode = false
         buzz { $0.stopTension() }
         audio.stopFight()
 
@@ -552,9 +726,7 @@ final class GameViewModel {
         controller.onEase = { [weak self] in self?.easeLine() }
         controller.onStatus = { [weak self] in self?.announceCurrentState() }
         controller.onConfirm = { [weak self] in
-            guard let self, case .result = self.phase,
-                  Date().timeIntervalSince(self.resultShownAt) > 1.0 else { return }
-            self.acknowledgeResult()
+            self?.controllerConfirm()
         }
         controller.onConnectionChange = { [weak self] name in
             guard let self else { return }
@@ -697,6 +869,7 @@ final class GameViewModel {
 
     private func announce(_ text: String) {
         AccessibilityNotification.Announcement(AttributedString(text)).post()
+        audio.music.duck(for: min(8, 0.8 + Double(text.count) / 16))
         remoteHost.send(.speak(text))
     }
 

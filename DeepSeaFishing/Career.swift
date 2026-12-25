@@ -136,7 +136,7 @@ struct TripReport: Equatable {
 /// The whole career, saved as one JSON file. Pure rules - no UI, audio, or
 /// haptics - so the test suite can play whole seasons headlessly.
 struct Career: Codable, Equatable {
-    static let startingMoney = 150
+    static let startingMoney = 300
     static let chapterOneEarnings = 1_200
     static let tournamentMarlinWeight = 520.0
 

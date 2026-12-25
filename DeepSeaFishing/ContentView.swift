@@ -106,10 +106,10 @@ struct HomeView: View {
                     .frame(minHeight: 44)
                     .accessibilityHint(viewModel.gameCenter.isSignedIn ? "Opens Game Center." : "You're not signed in to Game Center.")
 
-                Button("Controls") { viewModel.showControls() }
+                Button("Controls and Settings") { viewModel.showControls() }
                     .buttonStyle(.bordered)
                     .frame(minHeight: 44)
-                    .accessibilityHint("See what every touch, tilt and controller button does, and change the controller buttons.")
+                    .accessibilityHint("Difficulty, music, and what every touch, tilt and controller button does.")
             }
         }
         .alert("Start a new career?", isPresented: $confirmingNewCareer) {

@@ -30,7 +30,7 @@ final class AudioManager {
     }
 
     private enum Clip: String, CaseIterable {
-        case cast, clicker, creak, gaff, gulls, jump, slap, snap, tailwalk, thrash
+        case cast, clicker, creak, gaff, gull1 = "gull_1", gull2 = "gull_2", jump, slap, snap, tailwalk, thrash
 
         var fileName: String { "fish_\(rawValue)" }
     }
@@ -71,9 +71,15 @@ final class AudioManager {
     private var scene: Scene = .harbor
     private var ground: FishingGround = .coastalShelf
     private var mixTimer: Timer?
-    private var nextGull = Date()
+    private var gulls = GullTimer()
+    private var fightTension = 0.0
+    private var isFishRunning = false
+    private var lastAlarm = Date.distantPast
+    private(set) lazy var music = SeaMusic(engine: engine)
     private var nextSlap = Date()
     private var runBoostUntil = Date.distantPast
+    private var alarmBuffer: AVAudioPCMBuffer?
+    private var runOverBuffer: AVAudioPCMBuffer?
     private var lastCreak = Date.distantPast
 
     init() {
@@ -94,6 +100,7 @@ final class AudioManager {
         }
         engine.attach(narratorNode)
         engine.connect(narratorNode, to: engine.mainMixerNode, format: format)
+        _ = music
 
         // Without this, a phone call/Siri/another app interrupting the session
         // stops the engine out from under us, but `isRunning` never notices -
@@ -112,6 +119,7 @@ final class AudioManager {
             switch type {
             case .began:
                 self.isRunning = false
+                self.music.engineStopped()
             case .ended:
                 self.start()
             @unknown default:
@@ -144,6 +152,7 @@ final class AudioManager {
                 node.scheduleBuffer(buffer, at: nil, options: .loops)
                 node.play()
             }
+            music.engineStarted()
             applyScene()
             startMixTimer()
         } catch {
@@ -175,24 +184,27 @@ final class AudioManager {
 
         switch scene {
         case .harbor:
+            music.setMood(.harbor)
             layerTarget[.wavesA] = 0.55 * waveScale
             layerTarget[.wavesB] = 0.20
             layerTarget[.engine] = 0
             layerTarget[.rigging] = 0.40
         case .atSea:
+            music.setMood(.sea)
             layerTarget[.wavesA] = min(0.60 * waveScale, 1)
             layerTarget[.wavesB] = min(0.45 * waveScale, 1)
             layerTarget[.engine] = ground == .deepTrench ? 0.24 : 0.30
             layerTarget[.rigging] = ground == .deepTrench ? 0.55 : 0.40
         case .silent:
+            music.setMood(.none)
             for layer in Layer.allCases { layerTarget[layer] = 0 }
         case .fighting:
+            music.setMood(.fight)
             layerTarget[.wavesA] = min(0.60 * waveScale, 1)
             layerTarget[.wavesB] = min(0.45 * waveScale, 1)
             layerTarget[.engine] = 0.16
             layerTarget[.rigging] = 0.20
         }
-        scheduleNextGull()
         scheduleNextSlap()
     }
 
@@ -218,11 +230,15 @@ final class AudioManager {
         }
 
         let now = Date()
-        if now >= nextGull {
-            if scene != .fighting, scene != .silent, ground != .deepTrench, let clip = clips[.gulls] {
-                playBuffer(clip, volume: Float.random(in: 0.35...0.6))
-            }
-            scheduleNextGull()
+        music.tick()
+        if gulls.isDue(now: now, ground: ground), scene != .fighting, scene != .silent, ground != .deepTrench {
+            playBuffer(clips[Bool.random() ? .gull1 : .gull2], volume: Float.random(in: 0.2...0.35), pan: Float.random(in: -0.7...0.7))
+        }
+        // The closer the line is to breaking, the faster the warning beeps.
+        if scene == .fighting, fightTension > 0.8,
+           now.timeIntervalSince(lastAlarm) > 0.5 - 1.5 * (min(1, fightTension) - 0.8) {
+            lastAlarm = now
+            playBuffer(alarmBuffer, volume: 0.7)
         }
         if now >= nextSlap {
             if scene != .silent, let clip = clips[.slap] {
@@ -231,18 +247,6 @@ final class AudioManager {
             }
             scheduleNextSlap()
         }
-    }
-
-    private func scheduleNextGull() {
-        let range: ClosedRange<Double>
-        switch ground {
-        case .coastalShelf: range = 9...18
-        case .canyonEdge: range = 14...26
-        case .gulfStream: range = 22...40
-        case .deepTrench: range = 60...90
-        }
-        let base = scene == .harbor ? range.lowerBound * 0.6 : Double.random(in: range)
-        nextGull = Date().addingTimeInterval(base)
     }
 
     private func scheduleNextSlap() {
@@ -256,9 +260,9 @@ final class AudioManager {
     func playCast() { playClip(.cast, volume: 0.9) }
 
     /// The strike: the fish hits the lure a moment after it lands.
-    func playBite() {
+    func playBite(after delay: TimeInterval = 1.2) {
         guard isRunning else { return }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
             self?.playClip(.jump, volume: 0.85)
         }
     }
@@ -269,6 +273,8 @@ final class AudioManager {
 
     func playLanded() {
         playClip(.gaff, volume: 1.0)
+        music.endFight(.won)
+        guard music.level == .off else { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
             self?.playBuffer(self?.landedBuffer, volume: 0.8)
         }
@@ -276,23 +282,26 @@ final class AudioManager {
 
     func playSnap() {
         playClip(.snap, volume: 1.0)
+        music.endFight(.lost)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { [weak self] in
             self?.playBuffer(self?.snapTwangBuffer, volume: 0.35)
         }
     }
 
-    func playRun(for species: FishSpecies) {
+    /// `direction` places the run in the left or right ear.
+    func playRun(for species: FishSpecies, direction: RunDirection? = nil) {
+        let pan = Float((direction?.rawValue ?? 0) * 0.9)
         runBoostUntil = Date().addingTimeInterval(1.8)
         switch species.fightStyle {
         case .burst:
             // Marlin-style: the fish clears the water and tailwalks.
-            if Bool.random() { playClip(.jump, volume: 0.95) }
-            playClip(.tailwalk, volume: 0.95)
+            if Bool.random() { playClip(.jump, volume: 0.95, pan: pan) }
+            playClip(.tailwalk, volume: 0.95, pan: pan)
         case .deep:
-            playBuffer(deepRumbleBuffer, volume: 0.9)
-            playClip(.thrash, volume: 0.5)
+            playBuffer(deepRumbleBuffer, volume: 0.9, pan: pan)
+            playClip(.thrash, volume: 0.5, pan: pan)
         case .steady:
-            playClip(.thrash, volume: 0.9)
+            playClip(.thrash, volume: 0.9, pan: pan)
         }
     }
 
@@ -307,8 +316,9 @@ final class AudioManager {
     /// Call every time tension changes during a fight.
     func updateTension(_ tension: Double) {
         guard scene == .fighting else { return }
+        fightTension = tension
         let base = Float(max(0, min(1, (tension - 0.4) / 0.6))) * 0.55
-        let boosted = Date() < runBoostUntil ? max(base, 0.6) : base
+        let boosted = (isFishRunning || Date() < runBoostUntil) ? max(base, 0.6) : base
         layerTarget[.drag] = boosted
 
         let now = Date()
@@ -318,10 +328,20 @@ final class AudioManager {
         }
     }
 
+    /// Controller fights know exactly when a run starts and stops: the drag
+    /// screams for as long as it lasts, and a soft rising note says it's over.
+    func setFishRunning(_ running: Bool) {
+        if isFishRunning && !running { playBuffer(runOverBuffer, volume: 0.7) }
+        isFishRunning = running
+        if !running { runBoostUntil = .distantPast }
+    }
+
     /// The fight is over: let the line go quiet.
     func stopFight() {
         layerTarget[.drag] = 0
         runBoostUntil = .distantPast
+        fightTension = 0
+        isFishRunning = false
     }
 
     // MARK: - Playback
@@ -363,6 +383,7 @@ final class AudioManager {
         let start = { [weak self] in
             guard let self, self.isRunning, self.narrationGeneration == generation else { return }
             self.narratorNode.volume = 1
+            self.music.duck(for: Double(line.frameLength) / self.format.sampleRate + 0.3)
             self.narratorNode.scheduleBuffer(line, at: nil, options: [], completionHandler: nil)
             self.narratorNode.play()
         }
@@ -389,11 +410,11 @@ final class AudioManager {
         return buffer
     }
 
-    private func playClip(_ clip: Clip, volume: Float) {
-        playBuffer(clips[clip], volume: volume)
+    private func playClip(_ clip: Clip, volume: Float, pan: Float = 0) {
+        playBuffer(clips[clip], volume: volume, pan: pan)
     }
 
-    private func playBuffer(_ buffer: AVAudioPCMBuffer?, volume: Float = 1) {
+    private func playBuffer(_ buffer: AVAudioPCMBuffer?, volume: Float = 1, pan: Float = 0) {
         guard isRunning, let buffer else { return }
         let index: Int
         if let free = voiceBusy.firstIndex(of: false) {
@@ -408,6 +429,7 @@ final class AudioManager {
         voiceBusy[index] = true
         let voice = voices[index]
         voice.volume = volume
+        voice.pan = pan
         voice.scheduleBuffer(buffer, at: nil, options: [], completionCallbackType: .dataPlayedBack) { [weak self] _ in
             DispatchQueue.main.async {
                 guard let self, self.voiceGeneration[index] == generation else { return }
@@ -437,6 +459,15 @@ final class AudioManager {
         landedBuffer = Self.makeLandedBuffer(format: format)
         deepRumbleBuffer = Self.makeSwordfishRunBuffer(format: format)
         snapTwangBuffer = Self.makeSnapBuffer(format: format)
+        // Two quick buzzes: nothing else in the game sounds like it.
+        alarmBuffer = Self.makeBuffer(format: format, duration: 0.14) { t in
+            let on = t < 0.05 || (t > 0.08 && t < 0.13)
+            let wave = sin(2 * .pi * 980 * t) + 0.5 * sin(2 * .pi * 1960 * t)
+            return on ? Float(wave) * 0.3 : 0
+        }
+        runOverBuffer = Self.makeBuffer(format: format, duration: 0.28) { t in
+            Float(sin(2 * .pi * (440 + 500 * t) * t) * sin(.pi * min(1, t / 0.28))) * 0.35
+        }
     }
 
     private static func loadBuffer(named name: String, ext: String) -> AVAudioPCMBuffer? {

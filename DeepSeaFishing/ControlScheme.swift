@@ -46,8 +46,8 @@ enum ControlAction: String, CaseIterable, Codable {
 
     var explanation: String {
         switch self {
-        case .reel: "Pulls the fish closer. Hold it to keep reeling. On the iPhone it also continues past a result screen."
-        case .ease: "Lets out line to relieve tension. Hold it to keep easing."
+        case .reel: "Reels in. Squeeze a trigger harder to reel faster. It also continues past a result, and casts again for the same fish."
+        case .ease: "Lets out line to take the strain off. Hold it to keep easing."
         case .status: "Says the fish, line progress and tension out loud again."
         }
     }

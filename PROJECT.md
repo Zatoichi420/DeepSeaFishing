@@ -364,3 +364,26 @@ Career trips now have weather (`Weather.swift`): clear, overcast, rain, squall, 
 - Foul weather makes fights harder (more frequent and stronger runs, more tension per reel, slower gain) but biggest fish bite more and legends rise a little more often. A storm costs one cast (never below 2).
 - Quick Run is unchanged. Weather fields are optional in the save format, so older saves load as clear weather.
 - `WeatherTests` (8): fight bot land rates by weather, size payoff, cast penalty, forecast coverage, ground roughness, old-save decoding, JSON round trip, legends still beatable in every weather. Full suite: 45 tests passing. Whole-career simulations still finish.
+
+## Controller fight, music and calmer gulls (2026-12-25, build 8)
+
+- **Controller fight** (`RodFight.swift`, used whenever an extended gamepad - PS5,
+  Xbox, MFi - is connected at the cast). Continuous, 20 times a second, instead of
+  taps. Reel trigger is analog; the fish rests, then runs left or right (heard in
+  that ear, felt in that grip). Reel at rest, let go on a run, lean either stick the
+  opposite way to tire it. Squeezing within 1.3 s of the strike sets the hook (10%
+  head start). One last run near the boat. The PS5 reel trigger stiffens with
+  tension. The reel button also continues past a result and re-casts for the same
+  fish. The newest controller to connect is the one used.
+  The button/tilt/Siri Remote fight (`FightEngine`) is unchanged.
+- **Tuning** was done with a simulated player who reacts in 0.6 s, misses one run in
+  five and leans the wrong way 15% of the time (`RodFightTests`): normal fish land
+  80-100%, legends 30-100%, holding the trigger 0%. Human feel is NOT yet verified.
+- **Music** (`SeaMusic.swift`): Orlando's ElevenLabs tracks in the harbor and at sea;
+  an original Ableton piece in four locked layers for fights (hook, drive, reel,
+  legend), mixed by how close the fish is, plus won/lost endings. Ducks under speech.
+  Sources and the raw take are in `music-source/`.
+- **Gulls** (`GullTimer`): single calls with 35-200 s gaps depending on the waters,
+  never in a fight. The old bug: an 8 s clip restarted every 5.4 s in the harbor.
+- Fast beeps above 80% tension, distance to the boat in feet, Difficulty and Music
+  settings under Controls and Settings, new careers start with $300.

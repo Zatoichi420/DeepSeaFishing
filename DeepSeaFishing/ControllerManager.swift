@@ -10,7 +10,7 @@ final class ControllerManager {
     var onReel: (() -> Void)?
     var onEase: (() -> Void)?
     var onStatus: (() -> Void)?
-    /// A reel button pressed (iPhone only): used to continue past a result screen.
+    /// A reel button pressed: continues past a result screen, or casts again.
     var onConfirm: (() -> Void)?
     /// Called with the controller's name when one connects, or nil when the last one leaves.
     var onConnectionChange: ((String?) -> Void)?
@@ -19,6 +19,19 @@ final class ControllerManager {
     /// Haptics on the active controller, or nil if it has none.
     private(set) var rumble: HapticsManager?
     var isConnected: Bool { active != nil }
+
+    /// During a controller fight the triggers and stick are read continuously
+    /// through `rodInput`, so held buttons don't repeat as taps.
+    var rodMode = false {
+        didSet {
+            updateRepeat()
+            if !rodMode { setTriggerTension(nil) }
+        }
+    }
+    /// Rumble in just the left or right grip, for which way the fish is running.
+    private var leftGrip: HapticsManager?
+    private var rightGrip: HapticsManager?
+    private var lastTriggerStep = -1
 
     private var active: GCController?
     private var reelHeld = Set<ControllerInput>()
@@ -56,6 +69,48 @@ final class ControllerManager {
     func captureNextPress(_ handler: @escaping (ControllerInput) -> Void) { captureHandler = handler }
     func cancelCapture() { captureHandler = nil }
 
+    // MARK: - Rod input
+
+    /// Triggers count by how far they are squeezed; plain buttons are a firm,
+    /// steady pull. Either stick, or the D-pad, leans the rod.
+    var rodInput: RodInput {
+        guard let pad = active?.extendedGamepad, captureHandler == nil else { return RodInput() }
+        func strength(_ inputs: [ControllerInput]) -> Double {
+            inputs.map { input -> Double in
+                guard let button = element(for: input, on: pad) else { return 0 }
+                switch input {
+                case .leftTrigger, .rightTrigger: return button.value < 0.06 ? 0 : Double(button.value)
+                default: return button.isPressed ? 0.8 : 0
+                }
+            }.max() ?? 0
+        }
+        let sticks = [pad.leftThumbstick.xAxis.value, pad.rightThumbstick.xAxis.value, pad.dpad.xAxis.value]
+        let lean = Double(sticks.max { abs($0) < abs($1) } ?? 0)
+        return RodInput(reel: strength(scheme.reel), give: strength(scheme.ease), lean: abs(lean) < 0.15 ? 0 : lean)
+    }
+
+    /// PS5 only: the reel trigger stiffens as the line tightens, and shudders
+    /// when it is about to break. `nil` lets the trigger go loose again.
+    func setTriggerTension(_ tension: Double?) {
+        guard let pad = active?.extendedGamepad as? GCDualSenseGamepad else { return }
+        let step = tension.map { Int((min(1, max(0, $0)) * 12).rounded()) } ?? 0
+        guard step != lastTriggerStep else { return }
+        lastTriggerStep = step
+        for (input, trigger) in [(ControllerInput.rightTrigger, pad.rightTrigger), (.leftTrigger, pad.leftTrigger)] {
+            guard step > 0, scheme.action(for: input) == .reel else { trigger.setModeOff(); continue }
+            if step >= 10 {
+                trigger.setModeVibrationWithStartPosition(0.05, amplitude: 0.8, frequency: 0.12)
+            } else {
+                trigger.setModeFeedbackWithStartPosition(0.05, resistiveStrength: Float(step) / 12)
+            }
+        }
+    }
+
+    /// Rumbles one side of the controller, if it can do that.
+    func rumbleSide(_ direction: RunDirection, for species: FishSpecies) {
+        (direction == .left ? leftGrip : rightGrip)?.playRun(for: species)
+    }
+
     // MARK: - Connection
 
     private func attach(_ controller: GCController) {
@@ -72,7 +127,9 @@ final class ControllerManager {
             return
         }
         #endif
-        guard active == nil, let pad = controller.extendedGamepad else { return }
+        guard controller !== active, let pad = controller.extendedGamepad else { return }
+        // The controller turned on most recently is the one in the player's hands.
+        if let previous = active { release(previous) }
         active = controller
 
         for input in ControllerInput.bindable {
@@ -84,6 +141,11 @@ final class ControllerManager {
         if let engine = controller.haptics?.createEngine(withLocality: .default) {
             rumble = HapticsManager(engine: engine)
         }
+        if let haptics = controller.haptics, haptics.supportedLocalities.isSuperset(of: [.leftHandle, .rightHandle]) {
+            leftGrip = haptics.createEngine(withLocality: .leftHandle).map { HapticsManager(engine: $0) }
+            rightGrip = haptics.createEngine(withLocality: .rightHandle).map { HapticsManager(engine: $0) }
+        }
+        lastTriggerStep = -1
         onConnectionChange?(controller.vendorName ?? "Game controller")
     }
 
@@ -92,6 +154,8 @@ final class ControllerManager {
         active = nil
         rumble?.stopTension()
         rumble = nil
+        leftGrip = nil
+        rightGrip = nil
         captureHandler = nil
         reelHeld.removeAll()
         easeHeld.removeAll()
@@ -102,6 +166,21 @@ final class ControllerManager {
         } else {
             onConnectionChange?(nil)
         }
+    }
+
+    /// Stops listening to a controller and forgets anything held on it.
+    private func release(_ controller: GCController) {
+        setTriggerTension(nil)
+        for input in ControllerInput.bindable {
+            element(for: input, on: controller.extendedGamepad)?.pressedChangedHandler = nil
+        }
+        reelHeld.removeAll()
+        easeHeld.removeAll()
+        updateRepeat()
+        rumble = nil
+        leftGrip = nil
+        rightGrip = nil
+        active = nil
     }
 
     private func element(for input: ControllerInput, on pad: GCExtendedGamepad?) -> GCControllerButtonInput? {
@@ -135,13 +214,11 @@ final class ControllerManager {
         switch scheme.action(for: input) {
         case .reel:
             reelHeld.insert(input)
-            onReel?()
-            #if !os(tvOS)
+            if !rodMode { onReel?() }
             onConfirm?()
-            #endif
         case .ease:
             easeHeld.insert(input)
-            onEase?()
+            if !rodMode { onEase?() }
         case .status:
             onStatus?()
         case nil:
@@ -151,12 +228,12 @@ final class ControllerManager {
     }
 
     private func updateRepeat() {
-        let holding = !reelHeld.isEmpty || !easeHeld.isEmpty || remoteEaseHeld
+        let holding = (!rodMode && (!reelHeld.isEmpty || !easeHeld.isEmpty)) || remoteEaseHeld
         if holding, repeatTimer == nil {
             repeatTimer = Timer.scheduledTimer(withTimeInterval: repeatInterval, repeats: true) { [weak self] _ in
                 guard let self else { return }
-                if !self.reelHeld.isEmpty { self.onReel?() }
-                if !self.easeHeld.isEmpty || self.remoteEaseHeld { self.onEase?() }
+                if !self.rodMode, !self.reelHeld.isEmpty { self.onReel?() }
+                if (!self.rodMode && !self.easeHeld.isEmpty) || self.remoteEaseHeld { self.onEase?() }
             }
         } else if !holding {
             repeatTimer?.invalidate()

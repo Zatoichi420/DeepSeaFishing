@@ -38,7 +38,7 @@ struct PadView: View {
 
     private var pairing: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("On the Apple TV, open Controls and choose Use an iPhone as the Controller. It shows a four-digit pairing code. Put the code in below, then pick the Apple TV from the list. Both devices need to be on the same Wi-Fi.")
+            Text("On the Apple TV, open Controls and Settings and choose Use an iPhone as the Controller. It shows a four-digit pairing code. Put the code in below, then pick the Apple TV from the list. Both devices need to be on the same Wi-Fi.")
 
             TextField("Pairing code from the Apple TV", text: $code)
                 .keyboardType(.numberPad)

@@ -10,7 +10,7 @@ struct ControlsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                Text("Controls")
+                Text("Controls and Settings")
                     .font(.largeTitle)
                     .bold()
                     .accessibilityAddTraits(.isHeader)
@@ -19,6 +19,8 @@ struct ControlsView: View {
                 touchSection
                 phoneControllerSection
                 controllerSection
+                difficultySection
+                musicSection
                 narratorSection
 
                 Button("Back to Main Menu") { viewModel.goHome() }
@@ -28,6 +30,50 @@ struct ControlsView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .onAppear { isTitleFocused = true }
+    }
+
+    private var difficultySection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Difficulty")
+                .font(.title2)
+                .bold()
+                .accessibilityAddTraits(.isHeader)
+            ForEach(Difficulty.allCases, id: \.self) { level in
+                choice(level.title, isOn: viewModel.difficulty == level) { viewModel.difficulty = level }
+                    .accessibilityHint(level.explanation)
+            }
+            Text(viewModel.difficulty.explanation)
+                .font(.callout)
+        }
+    }
+
+    private var musicSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Music")
+                .font(.title2)
+                .bold()
+                .accessibilityAddTraits(.isHeader)
+            ForEach(MusicLevel.allCases, id: \.self) { level in
+                choice(level.title, isOn: viewModel.musicLevel == level) { viewModel.musicLevel = level }
+                    .accessibilityLabel("Music \(level.title)")
+            }
+            Text("The music gets quieter by itself whenever something is spoken.")
+                .font(.callout)
+        }
+    }
+
+    /// One option in a set; the chosen one reads as selected.
+    private func choice(_ title: String, isOn: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack {
+                Text(title)
+                Spacer()
+                if isOn { Image(systemName: "checkmark").accessibilityHidden(true) }
+            }
+        }
+        .buttonStyle(.bordered)
+        .frame(minHeight: 44)
+        .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 
     private var narratorSection: some View {
@@ -99,7 +145,7 @@ struct ControlsView: View {
                     .font(.title)
                     .bold()
                     .accessibilityLabel("Pairing code: \(viewModel.remoteHost.pairingCode.map(String.init).joined(separator: ", "))")
-                Text("On the iPhone, open Controls, choose Use This iPhone as an Apple TV Controller, enter the code, and pick this Apple TV.")
+                Text("On the iPhone, open Controls and Settings, choose Use This iPhone as an Apple TV Controller, enter the code, and pick this Apple TV.")
                 Button("Stop Pairing") { viewModel.stopWaitingForPhone() }
                     .buttonStyle(.bordered)
             case .connected(let name):
@@ -135,11 +181,13 @@ struct ControlsView: View {
                 Text("No controller connected. Connect one and these buttons work right away. You can only change them while one is connected, because you change a button by pressing the one you want.")
             }
 
+            Text("How the controller fight works: when you feel the strike, squeeze the reel trigger to set the hook. Reel while the fish rests - squeeze harder to reel faster. When it runs left or right, let go of the reel and lean either stick the opposite way to tire it. If you hear fast beeps, the line is about to break: ease off. On a PS5 controller the reel trigger gets stiffer as the line tightens.")
+
             #if os(tvOS)
             Text("On Apple TV, A presses the focused button and B goes back, so they can't be given to the game.")
                 .foregroundStyle(.secondary)
             #else
-            Text("Holding a reel or ease button repeats it. Any reel button also continues past a result screen.")
+            Text("Any reel button also continues past a result, and then casts again for the same fish.")
                 .foregroundStyle(.secondary)
             #endif
 

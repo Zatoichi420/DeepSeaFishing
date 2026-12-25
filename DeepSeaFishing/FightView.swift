@@ -22,7 +22,7 @@ struct FightView: View {
                     .foregroundStyle(.orange)
             }
 
-            if viewModel.isMotionAvailable {
+            if viewModel.isMotionAvailable, !viewModel.isRodFight {
                 Text("Tilt the phone back to reel in, forward to ease the line — or use the buttons.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -46,9 +46,41 @@ struct FightView: View {
                     .multilineTextAlignment(.center)
             }
 
-            MeterView(title: "Line to shore", value: viewModel.progress, tint: .green)
+            if viewModel.isRodFight {
+                Text("Reel while the fish rests. When it runs, ease off and lean the stick the other way.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+
+            MeterView(title: "Fish to boat", value: viewModel.progress, tint: .green, spoken: "\(viewModel.feetFromBoat) feet away")
             MeterView(title: "Line tension", value: viewModel.tension, tint: .red)
 
+            #if os(tvOS)
+            // With a controller, leaning the stick would move the selection
+            // between buttons, so there is only one to land on.
+            if viewModel.isRodFight, viewModel.controllerName != nil {
+                Button("Repeat Status") { viewModel.announceCurrentState() }
+                    .buttonStyle(.bordered)
+            } else {
+                fightButtons
+            }
+            #else
+            fightButtons
+            #endif
+        }
+        .onAppear {
+            isTitleFocused = true
+        }
+        // A blind player relying on one-shot spoken announcements has no way
+        // to recover one that was missed or talked over - a two-finger double
+        // tap re-speaks the current tension/progress/gear-match state on demand.
+        .accessibilityAction(.magicTap) {
+            viewModel.announceCurrentState()
+        }
+    }
+
+    private var fightButtons: some View {
             HStack(spacing: 16) {
                 Button("Reel In") {
                     viewModel.reelIn()
@@ -62,16 +94,6 @@ struct FightView: View {
                 .buttonStyle(.bordered)
                 .accessibilityHint("Lets out line to relieve tension, but the fish gains ground.")
             }
-        }
-        .onAppear {
-            isTitleFocused = true
-        }
-        // A blind player relying on one-shot spoken announcements has no way
-        // to recover one that was missed or talked over - a two-finger double
-        // tap re-speaks the current tension/progress/gear-match state on demand.
-        .accessibilityAction(.magicTap) {
-            viewModel.announceCurrentState()
-        }
     }
 }
 
@@ -79,6 +101,7 @@ struct MeterView: View {
     let title: String
     let value: Double
     let tint: Color
+    var spoken: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -91,7 +114,7 @@ struct MeterView: View {
             ProgressView(value: value)
                 .tint(tint)
                 .accessibilityLabel(title)
-                .accessibilityValue("\(Int(value * 100)) percent")
+                .accessibilityValue(spoken ?? "\(Int(value * 100)) percent")
         }
     }
 }

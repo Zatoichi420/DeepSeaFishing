@@ -48,7 +48,7 @@ final class CareerTests: XCTestCase {
 
     func testANewCareer() {
         let c = Career.newCareer()
-        XCTAssertEqual(c.money, 150)
+        XCTAssertEqual(c.money, 300)
         XCTAssertEqual(c.chapter, .marisol)
         XCTAssertEqual(c.unlockedGrounds, [.coastalShelf])
         XCTAssertEqual(Set(c.ownedKits), [.lightTackle, .tunaTrolling])
